@@ -18,6 +18,26 @@ export const testBuildApps: TestBuildApp[] = [
       'Windows production installer for LabelStudio. Download and run the setup file on a Windows PC.',
     releases: [
       {
+        version: '1.1.3.1',
+        releasedAt: '2026-11-29',
+        changes: [
+          'Expanded label design and product import workflows.',
+          'Updated backup, print validation, and station reliability.',
+        ],
+        artifacts: [
+          {
+            platform: 'windows',
+            format: 'exe',
+            arch: 'x64',
+            url: '/test-builds/LabelStudio-prod-1.1.3.1-setup.exe',
+            fileName: 'LabelStudio-prod-1.1.3.1-setup.exe',
+            sizeBytes: 16899922,
+            sha256:
+              'dd428a797f223addc6dec4d145d0c532ea836c9ac8dcd4ea3368e12c936451df',
+          },
+        ],
+      },
+      {
         version: '1.1.2.1',
         releasedAt: '2026-10-27',
         changes: [
