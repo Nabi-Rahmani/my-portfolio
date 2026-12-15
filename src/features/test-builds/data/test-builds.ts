@@ -18,6 +18,28 @@ export const testBuildApps: TestBuildApp[] = [
       'Windows production installer for LabelStudio. Download and run the setup file on a Windows PC.',
     releases: [
       {
+        version: '1.1.4.1',
+        releasedAt: '2026-12-15',
+        changes: [
+          'Persian and Pashto station UI with full right-to-left (RTL) label design and printing.',
+          'Label Studio color and pro style controls, custom roll sizes, and smart barcode generation.',
+          'Photo-to-product autofill, translation, and compliance review workflows.',
+          'Hardened offline licensing verification, backup, and print queue reliability.',
+        ],
+        artifacts: [
+          {
+            platform: 'windows',
+            format: 'exe',
+            arch: 'x64',
+            url: '/test-builds/LabelStudio-prod-1.1.4.1-setup.exe',
+            fileName: 'LabelStudio-prod-1.1.4.1-setup.exe',
+            sizeBytes: 17910465,
+            sha256:
+              '11ad9394bff1beb25d498de2daa4d19cb66c66f189eaab25da0f41c76f168e8e',
+          },
+        ],
+      },
+      {
         version: '1.1.3.1',
         releasedAt: '2026-11-29',
         changes: [
