@@ -18,6 +18,28 @@ export const testBuildApps: TestBuildApp[] = [
       'Windows production installer for LabelStudio. Download and run the setup file on a Windows PC.',
     releases: [
       {
+        version: '1.1.5.1',
+        releasedAt: '2026-12-20',
+        changes: [
+          'Full station and phone redesign with light/dark themes, Inter and Vazirmatn typography, and single-place printer status.',
+          'Multi-connection AI assistant with API keys, local models, per-model reasoning levels, Markdown rendering, and directional RTL replies.',
+          'Redesigned Print, Products, Templates, History, Settings, and Label Editor workspaces.',
+          'Fixed phone Print/Check panel surface contrast and compact Personalize button readability.',
+        ],
+        artifacts: [
+          {
+            platform: 'windows',
+            format: 'exe',
+            arch: 'x64',
+            url: '/test-builds/LabelStudio-prod-1.1.5.1-setup.exe',
+            fileName: 'LabelStudio-prod-1.1.5.1-setup.exe',
+            sizeBytes: 19519354,
+            sha256:
+              'd47d1b714e61482288230aec5aa77e0f9ccede5da71d92a6ec0700ce3c860269',
+          },
+        ],
+      },
+      {
         version: '1.1.4.1',
         releasedAt: '2026-12-15',
         changes: [
