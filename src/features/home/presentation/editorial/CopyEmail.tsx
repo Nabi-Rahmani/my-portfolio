@@ -13,32 +13,60 @@ export default function CopyEmail({ email }: { email: string }) {
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
+      window.setTimeout(() => setCopied(false), 1800);
     } catch {
       window.location.href = `mailto:${email}`;
     }
   }
 
   return (
-    <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="mt-7 flex flex-wrap items-center gap-3">
       <button
         type="button"
         onClick={copy}
-        className="group inline-flex min-h-11 cursor-pointer items-center gap-3 text-left"
+        className="inline-flex h-11 cursor-pointer items-center gap-2.5 rounded-full bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--on-accent)] transition-all hover:opacity-90 active:scale-[0.98]"
       >
-        <span className="font-mono text-sm text-[var(--text-strong)] sm:text-base">$ {email}</span>
-        <span className="font-mono text-xs uppercase tracking-widest text-[var(--text-muted)] transition-colors group-hover:text-[var(--accent)]">
-          {copied ? 'copied' : 'copy'}
-        </span>
+        {copied ? (
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2.4}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="size-4"
+            aria-hidden
+          >
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        ) : (
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="size-4"
+            aria-hidden
+          >
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+          </svg>
+        )}
+        <span>{copied ? 'Copied email' : email}</span>
       </button>
+
       <a
         href={`mailto:${email}`}
-        className="font-mono text-xs uppercase tracking-widest text-[var(--text-muted)] no-underline transition-colors hover:text-[var(--accent)]"
+        className="inline-flex h-11 items-center gap-1.5 rounded-full bg-[var(--page-bg)] px-5 text-sm font-semibold text-[var(--text-strong)] no-underline transition-colors hover:bg-[var(--line-13)]"
       >
-        Open mail ↗
+        Open mail
+        <span aria-hidden>↗</span>
       </a>
+
       <span className="sr-only" aria-live="polite">
-        {copied ? 'Email copied' : ''}
+        {copied ? 'Email copied to clipboard' : ''}
       </span>
     </div>
   );

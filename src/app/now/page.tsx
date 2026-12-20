@@ -5,7 +5,7 @@ import { nowData } from '@/features/now/data/now';
 
 export default function Now() {
   return (
-    <div className="min-h-screen bg-[var(--page-bg)] pt-[72px] text-[var(--text-strong)]">
+    <div className="min-h-screen bg-[var(--page-bg)] pt-24 text-[var(--text-strong)]">
       <main>
         <header className="border-b border-[var(--line-16)]">
           <div className="site-container grid gap-7 py-14 sm:py-22 lg:grid-cols-[1fr_0.72fr] lg:items-end lg:py-26">

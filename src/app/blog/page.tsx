@@ -13,7 +13,7 @@ export default function BlogPage() {
   const archivePosts = posts.filter((post) => post.slug !== featuredPost?.slug);
 
   return (
-    <div className="min-h-screen bg-[var(--page-bg)] pt-[72px] text-[var(--text-strong)]">
+    <div className="min-h-screen bg-[var(--page-bg)] pt-24 text-[var(--text-strong)]">
       <main>
         <header className="border-b border-[var(--line-16)]">
           <div className="site-container py-12 sm:py-16 lg:py-20">
@@ -44,7 +44,7 @@ export default function BlogPage() {
                   src={featuredPost.coverImage}
                   alt=""
                   fill
-                  className="object-cover"
+                  className="object-cover object-left"
                   sizes="(max-width: 1024px) 100vw, 55vw"
                   priority
                 />

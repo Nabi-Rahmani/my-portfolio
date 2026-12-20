@@ -83,7 +83,7 @@ export function ProjectHero({
               {project.badges?.map((badge) => (
                 <span
                   key={badge}
-                  className="border border-[var(--line-16)] px-2 py-1 font-mono text-xs uppercase tracking-widest text-[var(--text-muted)]"
+                  className="rounded-full bg-[var(--surface-bg)] px-3 py-1.5 text-xs font-medium text-[var(--text-muted)]"
                 >
                   {badge}
                 </span>
@@ -99,13 +99,13 @@ export function ProjectHero({
             </div>
           </div>
 
-          <div className="border border-[var(--line-16)] bg-[var(--surface-bg)]">
+          <div className="overflow-hidden rounded-3xl bg-[var(--surface-bg)] p-2">
             {leadImage ? (
               <button
                 type="button"
                 onClick={() => onOpenLightbox(0)}
                 aria-label={`Open ${leadImage.alt}`}
-                className="relative aspect-video w-full cursor-zoom-in overflow-hidden bg-[var(--surface-bg)] p-0"
+                className="relative aspect-video w-full cursor-zoom-in overflow-hidden rounded-2xl bg-[var(--page-bg)] p-0"
               >
                 <Image
                   src={leadImage.src}
@@ -117,7 +117,7 @@ export function ProjectHero({
                 />
               </button>
             ) : demo ? (
-              <div className="relative aspect-video overflow-hidden bg-[var(--surface-bg)]">
+              <div className="relative aspect-video overflow-hidden rounded-2xl bg-[var(--page-bg)]">
                 <Image
                   src={demo.poster}
                   alt={`${project.title} product demo poster`}
@@ -128,7 +128,7 @@ export function ProjectHero({
                 />
               </div>
             ) : (
-              <div className="relative aspect-video overflow-hidden bg-[var(--surface-bg)]">
+              <div className="relative aspect-video overflow-hidden rounded-2xl bg-[var(--page-bg)]">
                 <Image
                   src={project.coverImage}
                   alt={`${project.title} product overview`}

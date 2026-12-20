@@ -38,7 +38,7 @@ export function MobileNavDrawer({
       <motion.button
         type="button"
         aria-label="Close menu"
-        className="fixed inset-0 z-[60] cursor-default border-0 bg-black/40"
+        className="fixed inset-0 z-[60] cursor-default border-0 bg-black/35 backdrop-blur-[2px]"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -50,12 +50,12 @@ export function MobileNavDrawer({
         role="dialog"
         aria-modal="true"
         aria-label="Site menu"
-        className="fixed inset-y-0 right-0 z-[70] flex w-[min(92vw,390px)] flex-col overflow-y-auto overscroll-contain border-l border-[var(--line-16)] bg-[var(--page-bg)] px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1.5rem,env(safe-area-inset-top))] sm:p-6"
-        initial={reduceMotion ? { opacity: 0 } : { x: '100%' }}
+        className="fixed inset-y-3 right-3 z-[70] flex w-[min(90vw,360px)] flex-col overflow-y-auto overscroll-contain rounded-3xl bg-[var(--page-bg)] p-5 shadow-2xl ring-1 ring-[var(--line-16)]"
+        initial={reduceMotion ? { opacity: 0 } : { x: '110%' }}
         animate={reduceMotion ? { opacity: 1 } : { x: 0 }}
-        exit={reduceMotion ? { opacity: 0 } : { x: '100%' }}
+        exit={reduceMotion ? { opacity: 0 } : { x: '110%' }}
         transition={selectTransition(reduceMotion, {
-          duration: 0.32,
+          duration: 0.3,
           ease: revealEase,
         })}
       >
@@ -66,21 +66,21 @@ export function MobileNavDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close menu"
-            className="flex h-11 w-11 items-center justify-center border border-[var(--line-16)] bg-transparent text-[var(--text-strong)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] motion-reduce:transition-none"
+            className="flex size-10 cursor-pointer items-center justify-center rounded-full bg-[var(--surface-bg)] text-[var(--text-strong)] transition-colors hover:bg-[var(--surface-hover)] motion-reduce:transition-none"
           >
-            <IconClose />
+            <IconClose size={18} />
           </button>
         </div>
 
-        <div className="mt-6 flex flex-col gap-1">
+        <div className="mt-5 flex flex-col gap-1.5">
           {primaryNav.map((item, index) => (
             <motion.div
               key={item.id}
-              initial={reduceMotion ? false : { opacity: 0, x: 16 }}
+              initial={reduceMotion ? false : { opacity: 0, x: 14 }}
               animate={{ opacity: 1, x: 0 }}
               transition={selectTransition(reduceMotion, {
                 delay: index * 0.04,
-                duration: 0.25,
+                duration: 0.22,
               })}
             >
               <Link
@@ -89,12 +89,12 @@ export function MobileNavDrawer({
                 aria-current={isActive(item) ? 'page' : undefined}
                 className={
                   isActive(item)
-                    ? 'flex min-h-14 items-center justify-between border border-[var(--line-16)] px-4 font-mono text-xs uppercase tracking-widest text-[var(--accent)] no-underline'
-                    : 'flex min-h-14 items-center justify-between px-4 font-mono text-xs uppercase tracking-widest text-[var(--text-strong)] no-underline transition-colors hover:bg-[var(--surface-bg)]'
+                    ? 'flex min-h-13 items-center justify-between rounded-2xl bg-[var(--accent)] px-4 text-[0.95rem] font-semibold text-[var(--on-accent)] no-underline'
+                    : 'flex min-h-13 items-center justify-between rounded-2xl px-4 text-[0.95rem] font-medium text-[var(--text-strong)] no-underline transition-colors hover:bg-[var(--surface-bg)]'
                 }
               >
                 {item.label}
-                <span className="text-[var(--text-faint)]" aria-hidden>
+                <span className={isActive(item) ? 'opacity-70' : 'text-[var(--text-faint)]'} aria-hidden>
                   →
                 </span>
               </Link>
@@ -102,12 +102,12 @@ export function MobileNavDrawer({
           ))}
         </div>
 
-        <div className="mt-8 space-y-3 sm:mt-10">
+        <div className="mt-auto space-y-2.5 pt-8">
           <a
             href={contactMailto({ subject: 'Flutter role inquiry' })}
-            className="flex h-12 w-full items-center justify-center bg-[var(--accent)] px-5 font-mono text-xs uppercase tracking-widest text-[var(--on-accent)] no-underline transition-opacity hover:opacity-90 motion-reduce:transition-none"
+            className="flex h-12 w-full items-center justify-center rounded-full bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--on-accent)] no-underline transition-opacity hover:opacity-90 motion-reduce:transition-none"
           >
-            work with me
+            Get in touch
           </a>
           <ThemeToggle isDark={isDark} onToggle={onToggleTheme} variant="row" />
         </div>

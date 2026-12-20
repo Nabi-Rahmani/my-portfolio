@@ -9,20 +9,23 @@ import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react
 import { MobileNavDrawer } from '@/core/presentation/layout/MobileNavDrawer';
 import { IconMenu } from '@/core/presentation/layout/NavIcons';
 import { ThemeToggle } from '@/core/presentation/layout/ThemeToggle';
-import { primaryNav, type NavItem } from '@/core/config/navigation';
-import { siteConfig } from '@/core/config/site';
+import { primaryNav, socialLinks, type NavItem } from '@/core/config/navigation';
+import { contactMailto, siteConfig } from '@/core/config/site';
 import { cn } from '@/core/lib/utils';
+
+const MAIL_ICON =
+  'M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z';
 
 function scrollDocumentTop(behavior: ScrollBehavior) {
   window.scrollTo({ top: 0, left: 0, behavior });
-  // iOS Safari can keep the previous page's offset on soft navigations.
   document.documentElement.scrollTop = 0;
   document.body.scrollTop = 0;
 }
 
 /**
  * PRESENTATION CONTROLLER — site chrome.
- * Job: brand/home scroll, theme persistence, desktop links, mobile drawer trigger.
+ * Job: clean hero header that morphs into a floating pill nav on scroll,
+ * theme persistence, desktop links, social circles, and mobile drawer trigger.
  */
 export default function Navigation() {
   const pathname = usePathname();
@@ -33,10 +36,23 @@ export default function Navigation() {
   const pendingHomeScroll = useRef(false);
   const [isDark, setIsDark] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  const isHome = pathname === '/';
+  const showPill = !isHome || scrolled;
 
   useEffect(() => {
     setIsDark(document.documentElement.classList.contains('dark'));
   }, []);
+
+  useEffect(() => {
+    const updateScroll = () => {
+      setScrolled(window.scrollY > 220);
+    };
+    updateScroll();
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    return () => window.removeEventListener('scroll', updateScroll);
+  }, [pathname]);
 
   useEffect(() => {
     setDrawerOpen(false);
@@ -131,74 +147,108 @@ export default function Navigation() {
     return pathname.startsWith('/about');
   };
 
-  const navLinkClass = (item: NavItem) =>
-    cn(
-      'inline-flex min-h-10 items-center px-3 font-mono text-xs uppercase tracking-widest no-underline transition-colors duration-150',
-      isActive(item)
-        ? 'text-[var(--accent)]'
-        : 'text-[var(--text-muted)] hover:text-[var(--text-strong)]',
-    );
-
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-[var(--line-16)] bg-[var(--header-bg)]">
-        <nav
-          className="mx-auto flex h-[72px] w-full max-w-6xl items-center justify-between px-4 sm:px-6"
-          aria-label="Primary"
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+        <div
+          className={cn(
+            'mx-auto flex w-full max-w-5xl items-center transition-all duration-300 motion-reduce:transition-none',
+            showPill ? 'justify-between' : 'justify-end',
+          )}
         >
-          <Link
-            href="/"
-            scroll
-            onClick={handleBrandClick}
-            aria-label={`${siteConfig.name} home`}
-            className="inline-flex min-h-11 items-center gap-3 no-underline"
+          <nav
+            aria-label="Primary"
+            className={cn(
+              'pointer-events-auto flex items-center gap-1.5 transition-all duration-300 motion-reduce:transition-none',
+              showPill
+                ? 'floating-pill w-full justify-between rounded-full p-1.5 pl-1.5 pr-1.5 sm:w-auto sm:gap-2'
+                : 'rounded-full py-1',
+            )}
           >
-            <Image
-              src={siteConfig.avatarPath}
-              alt=""
-              width={32}
-              height={32}
-              priority
-              className="size-8 border border-[var(--line-16)] object-cover"
-            />
-            <span className="font-mono text-xs uppercase tracking-widest text-[var(--text-strong)]">
-              {siteConfig.shortName}
-            </span>
-          </Link>
+            {showPill ? (
+              <Link
+                href="/"
+                scroll
+                onClick={handleBrandClick}
+                aria-label={`${siteConfig.name} home`}
+                className="inline-flex min-h-9 shrink-0 items-center gap-2.5 rounded-full pr-2 no-underline transition-opacity hover:opacity-80"
+              >
+                <Image
+                  src={siteConfig.avatarPath}
+                  alt=""
+                  width={36}
+                  height={36}
+                  priority
+                  className="size-9 rounded-full object-cover object-top"
+                />
+                <span className="text-[0.9375rem] font-semibold tracking-[-0.02em] text-[var(--text-strong)]">
+                  {siteConfig.shortName}
+                </span>
+              </Link>
+            ) : null}
 
-          <div className="flex items-center gap-3 sm:gap-5">
-            <div className="hidden items-center md:flex">
+            <div className="hidden items-center gap-0.5 md:flex">
               {primaryNav.map((item) => (
                 <Link
                   key={item.id}
                   href={item.href}
                   aria-current={isActive(item) ? 'page' : undefined}
-                  className={navLinkClass(item)}
+                  className={cn(
+                    'inline-flex h-9 items-center rounded-full px-3.5 text-[0.875rem] font-medium no-underline transition-colors duration-150',
+                    isActive(item)
+                      ? 'bg-[var(--accent)] text-[var(--on-accent)]'
+                      : 'text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-strong)]',
+                  )}
                 >
                   {item.label}
                 </Link>
               ))}
             </div>
 
-            <Link
-              href="/#contact"
-              className="hidden items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--accent)] no-underline sm:inline-flex"
-            >
-              <span className="size-1.5 bg-[var(--accent)]" aria-hidden />
-              Open to work
-            </Link>
-            <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
-            <button
-              type="button"
-              onClick={() => setDrawerOpen(true)}
-              aria-label="Open menu"
-              aria-expanded={drawerOpen}
-              className="flex h-11 w-11 cursor-pointer items-center justify-center border border-[var(--line-16)] bg-[var(--page-bg)] text-[var(--text-strong)] transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)] motion-reduce:transition-none md:hidden"
-            >
-              <IconMenu />
-            </button>
-          </div>
-        </nav>
+            {showPill ? (
+              <div className="hidden items-center gap-1.5 pl-1 sm:flex">
+                {socialLinks.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={link.label}
+                    title={link.label}
+                    className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--on-accent)] transition-transform duration-150 hover:scale-105"
+                  >
+                    <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>
+                      <path d={link.icon} />
+                    </svg>
+                  </a>
+                ))}
+                <a
+                  href={contactMailto({ subject: 'Hello Nabi' })}
+                  aria-label="Email Nabi"
+                  title="Email Nabi"
+                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--on-accent)] transition-transform duration-150 hover:scale-105"
+                >
+                  <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>
+                    <path d={MAIL_ICON} />
+                  </svg>
+                </a>
+              </div>
+            ) : null}
+
+            <div className="flex items-center gap-1.5">
+              <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(true)}
+                aria-label="Open menu"
+                aria-expanded={drawerOpen}
+                className="flex size-9 cursor-pointer items-center justify-center rounded-full bg-[var(--surface-bg)] text-[var(--text-strong)] ring-1 ring-[var(--line-16)] transition-colors duration-150 hover:bg-[var(--surface-hover)] motion-reduce:transition-none md:hidden"
+              >
+                <IconMenu size={17} />
+              </button>
+            </div>
+          </nav>
+        </div>
       </header>
 
       <AnimatePresence>

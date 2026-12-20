@@ -54,11 +54,11 @@ export default function About() {
     socialLinks.find((link) => link.label === 'LinkedIn')?.href ?? '#';
 
   return (
-    <div className="min-h-screen bg-[var(--page-bg)] pt-[72px] text-[var(--text-strong)]">
+    <div className="min-h-screen bg-[var(--page-bg)] pt-24 text-[var(--text-strong)]">
       <main>
         <section className="border-b border-[var(--line-16)]">
           <div className="site-container grid gap-9 py-12 sm:gap-12 sm:py-16 lg:grid-cols-[0.72fr_1.28fr] lg:items-center lg:gap-16 lg:py-20">
-            <div className="relative aspect-[4/5] max-w-[390px] overflow-hidden border border-[var(--line-16)] bg-[var(--surface-bg)]">
+            <div className="relative aspect-[4/5] max-w-[390px] overflow-hidden rounded-3xl bg-[var(--surface-bg)]">
               <Image
                 src={siteConfig.portraitPath}
                 alt="Nabi Rahmani, Flutter product engineer"
@@ -67,7 +67,7 @@ export default function About() {
                 sizes="(max-width: 1024px) 80vw, 390px"
                 priority
               />
-              <div className="absolute inset-x-0 bottom-0 flex min-h-11 items-center gap-2 bg-black/70 px-4 py-2 text-white">
+              <div className="absolute inset-x-3 bottom-3 flex min-h-10 items-center gap-2 rounded-full bg-black/70 px-4 py-2 text-white backdrop-blur-sm">
                 <span className="h-2 w-2 rounded-full bg-[#4ade80]" aria-hidden />
                 <span className="text-sm font-medium">
                   <span className="sm:hidden">Available for remote roles</span>

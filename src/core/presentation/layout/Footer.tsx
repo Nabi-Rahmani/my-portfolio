@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
 import { footerNav, socialLinks } from '@/core/config/navigation';
@@ -16,7 +17,7 @@ const ICONS = {
   rss: 'M5 3a1 1 0 0 0 0 2c7.18 0 13 5.82 13 13a1 1 0 1 0 2 0C20 9.716 13.284 3 5 3ZM5 8a1 1 0 0 0 0 2 8 8 0 0 1 8 8 1 1 0 1 0 2 0A10 10 0 0 0 5 8Zm1 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z',
 } as const;
 
-function SocialIconButton({
+function SocialCircle({
   label,
   href,
   path,
@@ -25,25 +26,18 @@ function SocialIconButton({
   label: string;
   href: string;
   path: string;
-  /** Site-relative path (e.g. /feed.xml) — uses Next Link. */
   internal?: boolean;
 }) {
   const className = cn(
-    'inline-flex h-11 w-11 shrink-0 items-center justify-center',
-    'border border-[var(--line-16)] bg-[var(--page-bg)] text-[var(--text-strong)]',
-    'transition-[border-color,background-color,color] duration-150',
-    'hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)]',
-    'focus-visible:outline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]',
+    'inline-flex size-10 shrink-0 items-center justify-center rounded-full',
+    'bg-[var(--surface-bg)] text-[var(--text-strong)]',
+    'transition-[background-color,color,transform] duration-150',
+    'hover:scale-105 hover:bg-[var(--accent)] hover:text-[var(--on-accent)]',
     'motion-reduce:transition-none',
   );
 
   const icon = (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-[17px] w-[17px]"
-      fill="currentColor"
-      aria-hidden
-    >
+    <svg viewBox="0 0 24 24" className="size-[17px]" fill="currentColor" aria-hidden>
       <path d={path} />
     </svg>
   );
@@ -61,9 +55,7 @@ function SocialIconButton({
   return (
     <a
       href={href}
-      {...(!isMailto
-        ? { target: '_blank', rel: 'noopener noreferrer' }
-        : {})}
+      {...(!isMailto ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       aria-label={label}
       title={label}
       className={className}
@@ -82,82 +74,68 @@ export default function Footer({
   const year = new Date().getFullYear();
 
   return (
-    <footer
-      className={cn(
-        'border-t border-[var(--line-16)] bg-[var(--footer-bg)]',
-        className,
-      )}
-    >
-      <div className="site-container py-10 sm:py-12 lg:py-14">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start lg:gap-16">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-[var(--text-strong)]">
-              {siteConfig.shortName}
-            </p>
-            <p className="mt-3 max-w-[42ch] text-[0.9375rem] leading-6 text-[var(--text-muted)]">
-              {siteConfig.tagline}
-            </p>
-            <p className="mt-3 text-sm text-[var(--text-faint)]">
-              {siteConfig.role}
-              <span className="mx-2" aria-hidden>
-                ·
-              </span>
-              {siteConfig.location}
-            </p>
-          </div>
-
-          <nav aria-label="Footer" className="lg:justify-self-end">
-            <p className="text-sm font-semibold text-[var(--text-strong)]">Pages</p>
-            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-0.5 sm:grid-cols-3 sm:gap-x-10 lg:min-w-[280px] lg:grid-cols-2 xl:grid-cols-3">
-              {navigation.map((item) => (
-                <li key={`${item.label}-${item.href}`}>
-                  <Link
-                    href={item.href}
-                    className="inline-flex min-h-11 items-center text-[0.9375rem] text-[var(--text-muted)] no-underline transition-colors hover:text-[var(--accent)] sm:min-h-10"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-
-        <div className="mt-10 flex flex-col gap-7 border-t border-[var(--line-16)] pt-8 sm:mt-12 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
-          {showSocials ? (
-            <div className="flex flex-col gap-3">
-              <p className="text-sm font-semibold text-[var(--text-strong)]">Say hello</p>
-              <div className="flex flex-wrap items-center gap-2.5">
-                <SocialIconButton
-                  label={`Email ${siteConfig.name}`}
-                  href={contactMailto({ subject: 'Flutter role inquiry' })}
-                  path={ICONS.mail}
-                />
-                {socialLinks.map((item) => (
-                  <SocialIconButton
-                    key={item.label}
-                    label={item.label}
-                    href={item.href}
-                    path={item.icon}
-                  />
-                ))}
-                <SocialIconButton
-                  label="RSS feed"
-                  href="/feed.xml"
-                  path={ICONS.rss}
-                  internal
-                />
+    <footer className={cn('bg-[var(--footer-bg)] pt-16 pb-12 sm:pt-24 sm:pb-16', className)}>
+      <div className="site-container">
+        <div className="border-t border-[var(--line-13)] pt-12 sm:pt-14">
+          <div className="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
+            <div className="flex flex-col items-start gap-4">
+              <Image
+                src={siteConfig.avatarPath}
+                alt=""
+                width={48}
+                height={48}
+                className="size-12 rounded-full object-cover object-top"
+              />
+              <div className="max-w-sm">
+                <p className="text-base font-semibold tracking-[-0.02em] text-[var(--text-strong)]">
+                  {siteConfig.shortName}
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-[var(--text-muted)]">
+                  {siteConfig.tagline}
+                </p>
               </div>
+              {showSocials ? (
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  {socialLinks.map((item) => (
+                    <SocialCircle
+                      key={item.label}
+                      label={item.label}
+                      href={item.href}
+                      path={item.icon}
+                    />
+                  ))}
+                  <SocialCircle
+                    label={`Email ${siteConfig.name}`}
+                    href={contactMailto({ subject: 'Flutter role inquiry' })}
+                    path={ICONS.mail}
+                  />
+                  <SocialCircle
+                    label="RSS feed"
+                    href="/feed.xml"
+                    path={ICONS.rss}
+                    internal
+                  />
+                </div>
+              ) : null}
             </div>
-          ) : (
-            <div />
-          )}
 
-          <div className="flex flex-col gap-1 sm:items-end sm:text-right">
-            <p className="text-sm text-[var(--text-muted)]">
-              © {year} {siteConfig.shortName}
-            </p>
-            <p className="text-sm text-[var(--text-faint)]">Flutter apps, shipped with care.</p>
+            <nav aria-label="Footer" className="sm:text-right">
+              <ul className="flex flex-wrap gap-x-6 gap-y-2.5 sm:max-w-xs sm:justify-end">
+                {navigation.map((item) => (
+                  <li key={`${item.label}-${item.href}`}>
+                    <Link
+                      href={item.href}
+                      className="text-sm font-medium text-[var(--text-muted)] no-underline transition-colors hover:text-[var(--text-strong)]"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-8 text-xs text-[var(--text-faint)]">
+                © {year} {siteConfig.shortName}. All rights reserved.
+              </p>
+            </nav>
           </div>
         </div>
       </div>

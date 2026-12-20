@@ -9,7 +9,7 @@ const projects = getAllProjects();
 
 export default function Projects() {
   return (
-    <div className="min-h-screen bg-[var(--page-bg)] pt-[72px] text-[var(--text-strong)]">
+    <div className="min-h-screen bg-[var(--page-bg)] pt-24 text-[var(--text-strong)]">
       <main>
         <header className="border-b border-[var(--line-16)]">
           <div className="site-container py-12 sm:py-16 lg:py-20">

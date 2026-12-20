@@ -12,7 +12,7 @@ export default function Home() {
     <>
       <HomePage
         projects={getFeaturedProjects()}
-        notes={getFeaturedPostSummaries()}
+        notes={getFeaturedPostSummaries(6)}
         articleCount={getArticleCount()}
       />
     </>

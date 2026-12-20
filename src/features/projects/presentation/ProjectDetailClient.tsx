@@ -89,7 +89,7 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
   }, [closeLightbox, goNext, goPrevious, lightboxIndex]);
 
   return (
-    <div className="min-h-screen bg-[var(--page-bg)] pt-[72px] text-[var(--text-strong)]">
+    <div className="min-h-screen bg-[var(--page-bg)] pt-24 text-[var(--text-strong)]">
       <main>
         <ProjectHero
           project={project}
