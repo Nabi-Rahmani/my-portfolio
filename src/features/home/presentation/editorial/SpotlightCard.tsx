@@ -55,7 +55,7 @@ export default function SpotlightCard({ heading, project }: SpotlightCardProps) 
                     </span>
                   )}
                 </span>
-                <span className="truncate text-sm font-medium text-[var(--text-muted)]">
+                <span className="truncate text-[0.9375rem] font-medium text-[var(--text-muted)]">
                   {domainLabel}
                 </span>
               </div>
@@ -77,10 +77,10 @@ export default function SpotlightCard({ heading, project }: SpotlightCardProps) 
               </span>
             </div>
 
-            <h3 className="mt-4 text-[clamp(1.25rem,2.6vw,1.65rem)] font-bold leading-tight tracking-[-0.025em] text-[var(--text-strong)]">
+            <h3 className="mt-5 text-[clamp(1.625rem,3.4vw,2.5rem)] font-bold leading-[1.05] tracking-[-0.045em] text-[var(--text-strong)]">
               {project.title} — {project.subtitle}
             </h3>
-            <p className="mt-2 max-w-[70ch] text-[0.9375rem] leading-relaxed text-[var(--text-muted)] sm:text-base">
+            <p className="mt-3 max-w-[70ch] text-base leading-relaxed text-[var(--text-muted)] sm:text-[1.0625rem]">
               {project.description}
             </p>
           </div>

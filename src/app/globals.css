@@ -216,10 +216,10 @@ h3 {
   .display-hero,
   .type-hero {
     font-family: var(--font-sans);
-    font-size: clamp(3rem, 7.5vw, 5.25rem);
+    font-size: clamp(3.25rem, 9vw, 6.75rem);
     font-weight: 700;
-    letter-spacing: -0.045em;
-    line-height: 1.0;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
     text-wrap: balance;
   }
 
@@ -234,10 +234,10 @@ h3 {
 
   .display-section {
     font-family: var(--font-sans);
-    font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
     font-weight: 700;
-    letter-spacing: -0.035em;
-    line-height: 1.1;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
     text-wrap: balance;
   }
 

@@ -17,7 +17,7 @@ export const siteConfig = {
   contactEmail: 'codewithnabi@gmail.com',
   portraitPath: '/assets/branding/nabi-night.jpg',
   /** Square face crop for the small round avatar in the home hero. */
-  avatarPath: '/assets/branding/avatar.jpg',
+  avatarPath: '/assets/branding/avatar-portrait.jpg',
 } as const;
 
 export function absoluteUrl(path = '/'): string {

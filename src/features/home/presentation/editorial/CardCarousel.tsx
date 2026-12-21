@@ -143,7 +143,7 @@ export default function CardCarousel({
       <div
         ref={scrollerRef}
         onScroll={updateControls}
-        className="scrollbar-hide mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-5 pb-2 sm:mt-9 sm:gap-4 sm:px-6 lg:ps-[calc(50vw_-_32rem_+_1.5rem)] lg:pe-[calc(50vw_-_32rem_+_1.5rem)]"
+        className="scrollbar-hide mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth scroll-px-5 px-5 pb-2 sm:mt-9 sm:gap-4 sm:scroll-px-6 sm:px-6 lg:scroll-ps-[calc(50vw_-_32rem_+_1.5rem)] lg:ps-[calc(50vw_-_32rem_+_1.5rem)] lg:pe-[calc(50vw_-_32rem_+_1.5rem)]"
       >
         {items.map((item, index) => {
           const cardContent = (
@@ -154,13 +154,13 @@ export default function CardCarousel({
                   alt={item.imageAlt}
                   fill
                   priority={index < 2}
-                  sizes="(max-width: 640px) 78vw, 340px"
+                  sizes="(max-width: 640px) 82vw, 370px"
                   className="object-cover"
                 />
               </div>
 
-              <div className="relative flex min-h-0 flex-1 flex-col p-3.5 sm:p-4">
-                <div className="mb-3 flex min-w-0 items-center justify-between gap-3">
+              <div className="relative flex min-h-0 flex-1 flex-col px-4 pt-4 pb-5 sm:px-5 sm:pt-5 sm:pb-6">
+                <div className="mb-4 flex min-w-0 items-center justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-2.5">
                     <span className="inline-flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-[var(--page-bg)] text-xs font-bold text-[var(--text-strong)] shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:size-10 sm:rounded-xl">
                       {item.icon ? (
@@ -175,7 +175,7 @@ export default function CardCarousel({
                         <span>{item.iconLabel ?? item.title.slice(0, 2).toUpperCase()}</span>
                       )}
                     </span>
-                    <span className="truncate text-[0.8125rem] font-medium text-[var(--text-muted)]">
+                    <span className="truncate text-[0.9375rem] font-medium text-[var(--text-muted)]">
                       {item.meta}
                     </span>
                   </div>
@@ -185,10 +185,10 @@ export default function CardCarousel({
                   </span>
                 </div>
 
-                <h3 className="text-[1.0625rem] font-semibold leading-snug tracking-[-0.02em] text-[var(--text-strong)]">
+                <h3 className="text-[1.5rem] font-bold leading-[1.08] tracking-[-0.04em] text-[var(--text-strong)] sm:text-[1.75rem]">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 line-clamp-3 text-sm leading-relaxed text-[var(--text-muted)]">
+                <p className="mt-3 line-clamp-4 text-[0.9375rem] leading-[1.45] text-[var(--text-muted)]">
                   {item.description}
                 </p>
               </div>
@@ -201,7 +201,7 @@ export default function CardCarousel({
           return (
             <div
               key={item.id}
-              className="flex w-[78vw] max-w-[360px] shrink-0 snap-start sm:w-[340px]"
+              className="flex w-[82vw] max-w-[380px] shrink-0 snap-start sm:w-[370px]"
             >
               {item.external ? (
                 <a

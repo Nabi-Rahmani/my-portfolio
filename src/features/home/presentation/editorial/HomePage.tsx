@@ -20,8 +20,6 @@ interface HomePageProps {
 
 const MAIL_ICON =
   'M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z';
-const RSS_ICON =
-  'M5 3a1 1 0 0 0 0 2c7.18 0 13 5.82 13 13a1 1 0 1 0 2 0C20 9.716 13.284 3 5 3ZM5 8a1 1 0 0 0 0 2 8 8 0 0 1 8 8 1 1 0 1 0 2 0A10 10 0 0 0 5 8Zm1 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z';
 
 const spotlightTitles: Record<string, string> = {
   'mihrab-by-raha': 'Your daily worship companion',
@@ -62,10 +60,10 @@ function HeroIconCircle({
   internal?: boolean;
 }) {
   const className =
-    'inline-flex size-11 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--on-accent)] transition-transform duration-150 hover:scale-105 active:scale-95 sm:size-12';
+    'inline-flex size-12 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--on-accent)] transition-transform duration-150 hover:scale-105 active:scale-95 sm:size-14';
 
   const svg = (
-    <svg viewBox="0 0 24 24" className="size-[19px] sm:size-5" fill="currentColor" aria-hidden>
+    <svg viewBox="0 0 24 24" className="size-5 sm:size-6" fill="currentColor" aria-hidden>
       <path d={path} />
     </svg>
   );
@@ -153,21 +151,21 @@ export default function HomePage({ projects, notes, articleCount }: HomePageProp
             <Image
               src={siteConfig.avatarPath}
               alt={siteConfig.name}
-              width={176}
-              height={176}
+              width={352}
+              height={352}
               priority
-              className="size-28 rounded-full object-cover object-top shadow-[0_2px_12px_rgba(0,0,0,0.08)] sm:size-40"
+              className="size-32 rounded-full object-cover sm:size-44"
             />
 
-            <h1 className="display-hero mt-6 text-[var(--text-strong)] sm:mt-8">
+            <h1 className="display-hero mt-7 text-[var(--text-strong)] sm:mt-10">
               {siteConfig.shortName}
             </h1>
 
-            <p className="mt-4 max-w-2xl text-xl font-normal leading-snug text-[var(--text-muted)] sm:mt-5 sm:text-2xl">
-              Flutter product engineer, building calm offline-first apps
+            <p className="mt-4 max-w-2xl text-xl font-normal leading-snug tracking-[-0.01em] text-[var(--text-muted)] sm:mt-5 sm:text-[1.75rem]">
+              Flutter engineer, shipping calm offline-first apps
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-2 sm:mt-8 sm:gap-2.5">
+            <div className="mt-7 flex flex-wrap items-center gap-2.5 sm:mt-9 sm:gap-3">
               {socialLinks.map((link) => (
                 <HeroIconCircle
                   key={link.label}
@@ -181,19 +179,6 @@ export default function HomePage({ projects, notes, articleCount }: HomePageProp
                 label={`Email ${siteConfig.shortName}`}
                 path={MAIL_ICON}
               />
-              <HeroIconCircle
-                href="/feed.xml"
-                label="RSS feed"
-                path={RSS_ICON}
-                internal
-              />
-              <Link
-                href="/projects"
-                className="ml-1 inline-flex h-11 items-center gap-1.5 rounded-full bg-[var(--page-bg)] px-5 text-sm font-semibold text-[var(--text-strong)] no-underline shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors hover:bg-[var(--surface-hover)] sm:h-12"
-              >
-                Explore work
-                <span aria-hidden>→</span>
-              </Link>
             </div>
           </div>
         </section>
