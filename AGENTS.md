@@ -21,7 +21,7 @@ npm run arch         # Feature-folder / layer floors (tools/check_architecture.s
 - **Language:** TypeScript (strict mode)
 - **Styling:** Tailwind CSS v4 via `@tailwindcss/postcss`
 - **Animations:** Framer Motion
-- **Fonts:** Instrument Sans + JetBrains Mono (`next/font/google`)
+- **Fonts:** Inter + JetBrains Mono + Newsreader (`next/font/google`; Newsreader drives `.serif-h1`/`.serif-h2` headings)
 - **Markdown:** `react-markdown` + `rehype-highlight` + `rehype-raw` + `remark-gfm`
 - **Deployment:** Vercel (Git integration, no CI/CD workflows)
 
@@ -32,21 +32,22 @@ Architecture rules: `.claude/agents/nextjs-architect.md`.
 ```
 src/
   core/
-    config/               # site, navigation, proof (composition root)
-    lib/                  # cn, dates, motion
-    presentation/layout/  # Navigation, Footer, theme, drawer
-    presentation/seo/     # site-wide JSON-LD
+    config/                 # site, navigation, shell-apps, proof (composition root)
+    lib/                    # cn, dates, motion
+    presentation/devices/   # AppIcon, MacBook, PhoneMockup, Wall
+    presentation/layout/    # Navigation, Footer, theme, drawer
+    presentation/seo/       # site-wide JSON-LD
   features/
     <name>/
-      domain/             # entities
-      data/               # static catalogs + getXBySlug
-      application/        # hooks, link policy, validators
-      presentation/       # widgets + *Client
-  app/                    # thin App Router routes + metadata
+      domain/               # entities
+      data/                 # static catalogs + getXBySlug
+      application/          # hooks, link policy, validators
+      presentation/         # widgets + *Client (e.g. home/presentation/home-a/, projects/presentation/landing/)
+  app/                      # thin App Router routes + metadata
 ```
 
 Layers per feature: **domain → data → application → presentation**.
-`src/app/` stays as the Next.js route tree. At 4 related files in one folder, create a task subfolder (`detail/`, `post/`).
+`src/app/` stays as the Next.js route tree. At 4 related files in one folder, create a task subfolder (`landing/`, `post/`).
 
 ## Code Style Guidelines
 
@@ -84,7 +85,7 @@ import type { BlogPost } from '@/features/blog/domain/blog';
 ### Styling
 - Use Tailwind utility classes as the primary styling approach.
 - Theme colors reference CSS custom properties defined in `globals.css` (e.g., `bg-background`, `text-foreground`, `text-accent`).
-- Dark/light mode via `.dark` class on `<html>`, toggled in Navigation, stored in localStorage key `'theme'`.
+- Dark/light mode via `.dark` class on `<html>`, initialized from `prefers-color-scheme` or saved localStorage key `'theme'` before first paint via an inline script in `src/app/layout.tsx`, and toggled in Navigation.
 - Theme tokens live in `globals.css` (`--page-bg`, `--accent`, `--text-strong`, …).
 - Avoid inline `style={{}}` objects -- prefer Tailwind classes (note: some course components currently use inline styles, but Tailwind is the standard).
 
@@ -96,6 +97,9 @@ import type { BlogPost } from '@/features/blog/domain/blog';
 - Prefer inline SVGs over icon libraries. Do not add `lucide-react`.
 
 ### Content / Data
+- Home copy lives in `features/home/data/home.ts` (`HomeAPage` renders `/` in `features/home/presentation/home-a/`).
+- App landing pages (`/projects/[slug]`) are driven by `features/projects/data/landing/*.ts` (`getAllAppLandings()`, `getAppLandingBySlug()`) and rendered by `features/projects/presentation/landing/AppLandingPage`.
+- `/projects` and `/projects/[slug]/{privacy,terms}` continue to use `ProjectShowcase`, `ProjectAppIcon`, `LegalDocument`, and `features/projects/application/platform.ts`.
 - Blog, course, and project content lives in `features/<name>/data/*.ts` as static arrays.
 - Always use the exported helper functions (`getPostBySlug()`, `getCourseBySlug()`, etc.) rather than filtering arrays directly.
 - Blog post content is stored as inline markdown strings within the data objects.

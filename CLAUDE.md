@@ -18,25 +18,29 @@ No test framework is configured. Architecture: `.claude/agents/nextjs-architect.
 Next.js 15 App Router with React 19, TypeScript (strict), and Tailwind CSS v4.
 
 ### Routing & Pages
-- `/` — Home page (hero, projects preview, about, contact — single scrollable page with hash navigation)
-- `/projects` — Projects showcase
+- `/` — Home page (`features/home/presentation/home-a/HomeAPage`): centered intro hero, five apps showcase, writing list, closing CTA
+- `/projects` — Projects showcase (`ProjectShowcase`, kept alongside `ProjectAppIcon`, `LegalDocument`, and `platform.ts`)
+- `/projects/[slug]` — App landing pages (`features/projects/presentation/landing/AppLandingPage`, driven by `features/projects/data/landing/`)
+- `/projects/[slug]/privacy`, `/projects/[slug]/terms` — Legal pages (`LegalDocument`)
 - `/about` — About/experience page
 - `/blog` and `/blog/[slug]` — Blog listing with category/tag filtering and individual posts
 - `/courses`, `/courses/[courseSlug]`, `/courses/[courseSlug]/[lessonSlug]` — Course platform with nested dynamic routes
 
 ### Content System
 Feature-First: `src/core/` (shared) + `src/features/<name>/{domain,data,application,presentation}/`.
-Blog/course/project catalogs live in `features/<name>/data/` with helpers (`getPostBySlug`, `getCourseBySlug`). Types live in `features/<name>/domain/`. Always use helpers rather than filtering arrays in pages.
+Home copy lives in `features/home/data/home.ts`. App landing catalogs live in `features/projects/data/landing/` with helpers (`getAllAppLandings`, `getAppLandingBySlug`). Blog/course/project catalogs live in `features/<name>/data/` with helpers (`getPostBySlug`, `getCourseBySlug`, `getProjectBySlug`). Types live in `features/<name>/domain/`. Always use helpers rather than filtering arrays in pages.
 
 Canonical rules: `.claude/agents/nextjs-architect.md`.
 
 ### Styling
 - Tailwind CSS v4 with `@tailwindcss/postcss` plugin
+- Fonts: `Inter`, `JetBrains Mono`, and `Newsreader` (`next/font/google`) — serif headings (`.serif-h1`, `.serif-h2`) use `Newsreader`
 - Dark/light theme via CSS custom properties in `src/app/globals.css` toggled by `.dark` class on `<html>`
-- Theme preference stored in localStorage (`'theme'` key)
+- Theme follows `prefers-color-scheme` on first visit, persists explicit choices in localStorage (`'theme'` key), and is applied before first paint via an inline script in `src/app/layout.tsx`
 
 ### Key Patterns
 - **Layers**: per feature `domain/` → `data/` → `application/` → `presentation/`; shared kit in `core/`
+- **Shared device frames**: `core/presentation/devices/` (`AppIcon`, `MacBook`, `PhoneMockup`, `Wall`)
 - **Client vs Server**: Root layout is a server component. Interactive components use `'use client'`. Prefer server components where possible.
 - **Path alias**: `@/*` maps to `./src/*` (tsconfig)
 - **Animations**: Framer Motion for component animations
