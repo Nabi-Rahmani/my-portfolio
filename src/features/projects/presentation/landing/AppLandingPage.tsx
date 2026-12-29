@@ -8,10 +8,11 @@ import { LandingHero } from '@/features/projects/presentation/landing/hero/Landi
 import { ClosingSection } from '@/features/projects/presentation/landing/sections/ClosingSection';
 import { StepsSection } from '@/features/projects/presentation/landing/sections/StepsSection';
 import { TrustSection } from '@/features/projects/presentation/landing/sections/TrustSection';
+import { TourSection } from '@/features/projects/presentation/landing/tour/TourSection';
 
 /**
  * PRESENTATION — server orchestrator for `/projects/[slug]` app landing pages.
- * Order: hero, device hero, features, extra sections, steps, (tour slot), trust, closing.
+ * Order: hero, device hero, features, extra sections, steps, tour, trust, closing.
  */
 export default function AppLandingPage({ app }: { app: AppLanding }) {
   const { tokens, action } = resolveLandingViewData(app);
@@ -24,7 +25,7 @@ export default function AppLandingPage({ app }: { app: AppLanding }) {
         <FeaturesSection app={app} />
         <ExtraSections app={app} />
         {app.steps ? <StepsSection steps={app.steps} /> : null}
-        {/* Tour section slot (Work Item 6) */}
+        <TourSection tour={app.tour} wall={app.wall} />
         <TrustSection trust={app.trust} />
         <ClosingSection app={app} tokens={tokens} action={action} />
       </main>
