@@ -1,4 +1,5 @@
 import { absoluteUrl, siteConfig } from '@/core/config/site';
+import { serializeJsonLd } from '@/core/lib/jsonLd';
 import type { BlogPost } from '@/features/blog/domain/blog';
 
 interface BlogStructuredDataProps {
@@ -51,7 +52,7 @@ export default function BlogStructuredData({ post }: BlogStructuredDataProps) {
     return (
         <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+            dangerouslySetInnerHTML={{ __html: serializeJsonLd(structuredData) }}
         />
     );
 }

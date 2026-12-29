@@ -1,5 +1,6 @@
 import { socialLinks } from '@/core/config/navigation';
 import { absoluteUrl, siteConfig } from '@/core/config/site';
+import { serializeJsonLd } from '@/core/lib/jsonLd';
 
 export default function StructuredData() {
   const personData = {
@@ -33,8 +34,8 @@ export default function StructuredData() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personData) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(personData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(websiteData) }} />
     </>
   );
 }

@@ -1,4 +1,5 @@
 import { absoluteUrl } from '@/core/config/site';
+import { serializeJsonLd } from '@/core/lib/jsonLd';
 import {
   getLandingCoverImage,
   resolveLandingViewData,
@@ -53,7 +54,7 @@ export default function ProjectStructuredData({ app }: { app: AppLanding }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data, null, 2) }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(data, 2) }}
     />
   );
 }
