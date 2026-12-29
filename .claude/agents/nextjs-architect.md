@@ -21,6 +21,7 @@ src/
     config/                     # composition root (site, nav, proof)
     lib/                        # cn, dates, motion
     presentation/
+      devices/                  # PhoneMockup, MacBook, AppIcon, Wall (plain props)
       layout/                   # Navigation, Footer, theme, drawer
       seo/                      # site-wide JSON-LD
   features/
@@ -142,8 +143,9 @@ When creating a **new** feature, always create all four layer folders under
 
 ### Core
 
-- Site chrome and owner config used by every route
-- Presentation here is layout + site JSON-LD only
+- Site chrome, shared device visuals, and owner config used across features
+- Presentation here is `layout/`, `devices/`, and site JSON-LD (`seo/`) only
+- `devices/` components take plain props and never import from `features/`
 - Feature JSON-LD lives in that feature (`blog/presentation/seo/`)
 
 ## Placement litmus

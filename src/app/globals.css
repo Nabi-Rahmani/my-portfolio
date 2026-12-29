@@ -252,6 +252,284 @@ a {
     transform: translateY(-3px);
   }
 
+  /* Device wall backdrop — uses shorthand background so radial-gradient layers render. */
+  .device-wall {
+    background: var(--wall);
+  }
+
+  /* Ready-made transparent phone mockup drop shadow (no CSS phone frame). */
+  .phone-mockup-img {
+    filter: drop-shadow(0 30px 34px rgba(30, 22, 12, 0.28))
+      drop-shadow(0 8px 10px rgba(30, 22, 12, 0.16));
+  }
+
+  /* 23% squircle app icon with outer shadow and subtle rim sheen. */
+  .app-icon {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    border-radius: 23%;
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.18),
+      0 6px 14px -4px rgba(0, 0, 0, 0.28);
+    isolation: isolate;
+  }
+
+  .app-icon::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow:
+      inset 0 0 0 0.75px rgba(255, 255, 255, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.1),
+      rgba(255, 255, 255, 0) 45%
+    );
+    pointer-events: none;
+  }
+
+  .app-icon-xl {
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.14),
+      0 18px 30px -12px rgba(0, 0, 0, 0.35);
+  }
+
+  /* CSS MacBook frame ported from design reference (container-query scaled). */
+  .mac {
+    display: block;
+  }
+
+  .mac .lid {
+    display: block;
+    margin: 0 7.5%;
+    padding: 1.3% 1.3% 1.7%;
+    border-radius: 2.4% / 3.6%;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    background: #070707;
+    box-shadow:
+      0 0 0 1.1px #c4c6cb,
+      0 0 0 2px #8a8c91,
+      0 0 0 2.6px #2a2b2e;
+  }
+
+  .mac .mscr {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 0.5% / 0.8%;
+    container-type: inline-size;
+    background: var(--wall, #222222);
+    isolation: isolate;
+  }
+
+  .mac .notch {
+    position: absolute;
+    z-index: 6;
+    top: 0;
+    left: 50%;
+    width: 11%;
+    height: 3.1cqw;
+    transform: translateX(-50%);
+    background: #070707;
+    border-radius: 0 0 1cqw 1cqw;
+  }
+
+  .mac .notch::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 38%;
+    width: 1cqw;
+    height: 1cqw;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #2b3550, #05070c 65%);
+  }
+
+  .mac .mbar {
+    position: absolute;
+    z-index: 5;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3.1cqw;
+    display: flex;
+    align-items: center;
+    gap: 1.6cqw;
+    padding: 0 1.8cqw;
+    font: 500 1.1cqw / 1 var(--font-sans), Inter, sans-serif;
+    color: #1b1b1d;
+    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .mac .mbar b {
+    font-weight: 700;
+  }
+
+  .mac .mbar .x {
+    margin-left: auto;
+    display: flex;
+    gap: 1.4cqw;
+  }
+
+  .mac .awin {
+    position: absolute;
+    z-index: 2;
+    left: 8%;
+    top: 9.5%;
+    width: 84%;
+    aspect-ratio: 1440 / 900;
+    overflow: hidden;
+    border-radius: 1cqw;
+    box-shadow:
+      0 0 0 0.07cqw rgba(255, 255, 255, 0.25),
+      0 2.4cqw 6cqw -1.2cqw rgba(0, 0, 0, 0.55);
+    background: #fff;
+  }
+
+  .mac .awin.awin-fit {
+    top: 7.8%;
+    height: 81.2%;
+    aspect-ratio: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .mac .awin-img {
+    border-radius: 1cqw;
+    box-shadow:
+      0 0 0 0.07cqw rgba(255, 255, 255, 0.25),
+      0 2.4cqw 6cqw -1.2cqw rgba(0, 0, 0, 0.55);
+  }
+
+  .mac.full .mbar,
+  .mac.full .dock,
+  .mac.full .tbar {
+    display: none;
+  }
+
+  .mac.full .awin {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .mac[data-os='mac'] .mscr {
+    background:
+      radial-gradient(70% 60% at 78% 18%, rgba(120, 170, 255, 0.55), rgba(120, 170, 255, 0) 70%),
+      radial-gradient(80% 70% at 15% 95%, rgba(90, 210, 190, 0.45), rgba(90, 210, 190, 0) 70%),
+      linear-gradient(160deg, #1d2b52 0%, #101a33 55%, #0b1222 100%);
+  }
+
+  .mac[data-os='mac'] .mbar {
+    color: #fff;
+    background: rgba(10, 14, 28, 0.28);
+  }
+
+  .mac[data-os='win'] .mscr {
+    background:
+      radial-gradient(60% 70% at 50% 108%, #0a58c9 0%, #2f86ea 30%, rgba(140, 195, 255, 0.9) 58%, rgba(220, 234, 250, 1) 82%),
+      #e6eef8;
+  }
+
+  .mac .dock {
+    position: absolute;
+    z-index: 5;
+    bottom: 1cqw;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.8cqw;
+    padding: 0.7cqw;
+    border-radius: 1.7cqw;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: inset 0 0 0 0.08cqw rgba(255, 255, 255, 0.3);
+  }
+
+  .mac .dock i,
+  .mac .tbar i {
+    display: block;
+    width: 3.4cqw;
+    height: 3.4cqw;
+    border-radius: 0.9cqw;
+    background-size: cover;
+  }
+
+  .mac .tbar {
+    position: absolute;
+    z-index: 5;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4cqw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9cqw;
+    background: rgba(245, 245, 246, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .mac .tbar i {
+    width: 2.5cqw;
+    height: 2.5cqw;
+    border-radius: 0.6cqw;
+  }
+
+  .mac .tbar .clk {
+    position: absolute;
+    right: 1.4cqw;
+    font: 500 0.95cqw / 1.25 var(--font-sans), Inter, sans-serif;
+    color: #1b1b1d;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .mac .base {
+    display: block;
+    position: relative;
+    height: 0;
+    padding-bottom: 2.4%;
+    border-radius: 0 0 14% 14% / 0 0 100% 100%;
+    background: linear-gradient(180deg, #f3f4f6, #cfd1d5 30%, #a5a7ac 70%, #77797e);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.6) inset,
+      0 16px 26px -10px rgba(20, 16, 12, 0.38),
+      0 30px 50px -30px rgba(20, 16, 12, 0.3);
+  }
+
+  .mac .base::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 15%;
+    height: 42%;
+    transform: translateX(-50%);
+    border-radius: 0 0 12px 12px / 0 0 8px 8px;
+    background: linear-gradient(#9c9ea3, #c9cbcf);
+  }
+
   /* Section label */
   .eyebrow,
   .editorial-kicker,
