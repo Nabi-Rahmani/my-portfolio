@@ -148,6 +148,14 @@ export const testBuildApps: TestBuildApp[] = [
   },
 ];
 
+/** Look up a test-build app by slug, or undefined when unknown. */
+export function getTestBuildAppBySlug(
+  slug: string,
+  apps: TestBuildApp[] = testBuildApps,
+): TestBuildApp | undefined {
+  return apps.find((app) => app.slug === slug);
+}
+
 /** Visible apps: `hidden: true` entries stay in data but never render. */
 export function getVisibleTestBuildApps(
   apps: TestBuildApp[] = testBuildApps,

@@ -256,6 +256,8 @@ Start with one feature. Create an \`AsyncNotifierProvider\` for it. Use \`.when(
         tags: ['Flutter', 'Riverpod', 'State Management', 'Architecture'],
         featured: true,
         coverImage: '/assets/blog/cover-images/tutorial_01.png',
+        topic: 'State management',
+        shortLine: 'A guide to managing state in Flutter with Riverpod.',
         seo: {
             title: 'Riverpod Flutter State Management: Complete Guide | CodeWithNabi',
             description: 'Master Riverpod for Flutter state management. Learn advanced patterns, best practices, and why it\'s the future of Flutter development.',
@@ -1300,6 +1302,8 @@ Clean architecture isn't about perfection. It's about having a place for everyth
         tags: ['Flutter', 'Architecture', 'Clean Architecture', 'Best Practices'],
         featured: true,
         coverImage: '/assets/blog/cover-images/tutorial_05.png',
+        topic: 'Architecture',
+        shortLine: 'Organizing an app by feature, with clean layers between them.',
         seo: {
             title: 'Feature-First Clean Architecture in Flutter | CodeWithNabi',
             description: 'Learn how to structure Flutter apps with Feature-First Clean Architecture. Four layers, strict boundaries, and scalable folder structure.',
@@ -1572,6 +1576,8 @@ Each pattern is independent. You don't need to adopt them all at once. But once 
         tags: ['Flutter', 'Riverpod', 'State Management', 'Performance', 'Patterns'],
         featured: true,
         coverImage: '/assets/blog/cover-images/tutorial_06.png',
+        topic: 'State management',
+        shortLine: 'Riverpod patterns for apps that keep growing.',
         seo: {
             title: 'Advanced Riverpod Patterns for Flutter | CodeWithNabi',
             description: 'Master advanced Riverpod patterns: single-action controllers, debounced search, pagination, rebuild prevention, and side effects.',
@@ -3487,6 +3493,8 @@ Next: implement the simplest store-based prompt with the upgrader package.
         ],
         featured: true,
         coverImage: '/assets/blog/cover-images/tutorial_08.png',
+        topic: 'Release engineering',
+        shortLine: 'Why apps in the store need a way to ask for an update.',
         seo: {
             title: 'Flutter Force Update (Part 1): Why Mobile Apps Need It | CodeWithNabi',
             description:
@@ -4512,7 +4520,33 @@ const toBlogPostSummary = (post: BlogPost): BlogPostSummary => ({
     tags: post.tags,
     featured: post.featured,
     coverImage: post.coverImage,
+    ...(post.topic !== undefined ? { topic: post.topic } : {}),
+    ...(post.shortLine !== undefined ? { shortLine: post.shortLine } : {}),
 });
+
+/** Canonical four slugs featured in the home page writing section, in order. */
+export const HOME_WRITING_POST_SLUGS: readonly string[] = [
+    'flutter-clean-architecture-feature-first',
+    'advanced-riverpod-patterns-flutter',
+    'flutter-force-update-strategy',
+    'riverpod-flutter-state-management-guide',
+];
+
+/** Look up blog summaries by slug, preserving the caller's exact order. */
+export const getBlogPostSummariesBySlugs = (
+    slugs: readonly string[],
+): BlogPostSummary[] => {
+    const bySlug = new Map(blogPosts.map((post) => [post.slug, post]));
+    return slugs.flatMap((slug) => {
+        const post = bySlug.get(slug);
+        return post ? [toBlogPostSummary(post)] : [];
+    });
+};
+
+/** Four writing summaries selected for the home page, in catalog order. */
+export const getHomeWritingPostSummaries = (): BlogPostSummary[] => {
+    return getBlogPostSummariesBySlugs(HOME_WRITING_POST_SLUGS);
+};
 
 export const getBlogPostSummaries = (): BlogPostSummary[] => {
     return blogPosts.map(toBlogPostSummary);

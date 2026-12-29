@@ -11,8 +11,8 @@ export const projects: Project[] = [
         description:
             'Raha is a Flutter companion for daily worship: prayer times on the home routine, Qibla guidance when you need direction, and a calm Quran read/listen experience. Preferences and daily state stay local, with optional audio delivered on demand in production.',
         coverImage: '/assets/projects/mihrab-by-raha/cover.webp',
-        iconLight: '/assets/projects/mihrab-by-raha/app-icon.png',
-        iconDark: '/assets/projects/mihrab-by-raha/app-icon.png',
+        iconLight: '/assets/projects/mihrab-by-raha/icon.webp',
+        iconDark: '/assets/projects/mihrab-by-raha/icon.webp',
         media: [
             {
                 type: 'image',
@@ -270,8 +270,8 @@ export const projects: Project[] = [
         description:
             'Focus Flow is a Flutter focus product built around a calm timer, ambient soundscape, and insight/reflection views. Sessions, preferences, and progress stay local-first so deep work remains reliable offline, while optional sound packs load on demand.',
         coverImage: '/assets/projects/focus-flow/cover.webp',
-        iconLight: '/assets/projects/focus-flow/app-icon.png',
-        iconDark: '/assets/projects/focus-flow/app-icon.png',
+        iconLight: '/assets/projects/focus-flow/icon.webp',
+        iconDark: '/assets/projects/focus-flow/icon.webp',
         media: [
             {
                 type: 'image',
@@ -504,8 +504,8 @@ export const projects: Project[] = [
         description:
             'Dev Discipline is a Flutter product for building consistency through a guided 60-day plan, day-to-day execution tracking, and progress insights. Plans, streaks, and history stay local so accountability remains available offline, with store delivery and subscriptions handled in production.',
         coverImage: '/assets/projects/dev-discipline/cover.webp',
-        iconLight: '/assets/projects/dev-discipline/app-icon.png',
-        iconDark: '/assets/projects/dev-discipline/app-icon.png',
+        iconLight: '/assets/projects/dev-discipline/icon.webp',
+        iconDark: '/assets/projects/dev-discipline/icon.webp',
         media: [
             {
                 type: 'image',

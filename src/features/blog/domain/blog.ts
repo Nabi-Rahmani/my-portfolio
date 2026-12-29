@@ -18,6 +18,8 @@ export interface BlogPost {
     tags: string[];
     featured: boolean;
     coverImage: string;
+    topic?: string;
+    shortLine?: string;
     seo: {
         title: string;
         description: string;
@@ -38,6 +40,8 @@ export type BlogPostSummary = Pick<
     | 'tags'
     | 'featured'
     | 'coverImage'
+    | 'topic'
+    | 'shortLine'
 >;
 
 export interface BlogCategory {
