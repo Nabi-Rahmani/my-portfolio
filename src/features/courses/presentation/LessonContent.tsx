@@ -4,8 +4,11 @@ import Image from 'next/image';
 import ReactMarkdown from 'react-markdown';
 import rehypeHighlight from 'rehype-highlight';
 import rehypeRaw from 'rehype-raw';
+import rehypeSanitize from 'rehype-sanitize';
 import remarkGfm from 'remark-gfm';
 import 'highlight.js/styles/github-dark.css';
+
+import { markdownSanitizeSchema } from '@/core/lib/markdownSanitize';
 
 interface LessonContentProps {
   content: string;
@@ -18,7 +21,11 @@ export function LessonContent({ content }: LessonContentProps) {
     <div className="lesson-content">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeRaw, rehypeHighlight]}
+        rehypePlugins={[
+          rehypeRaw,
+          rehypeHighlight,
+          [rehypeSanitize, markdownSanitizeSchema],
+        ]}
         components={{
           h1: ({ children }) => (
             <h1
