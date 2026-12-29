@@ -79,7 +79,7 @@ export const metadata: Metadata = {
       'application/rss+xml': absoluteUrl('/feed.xml'),
     },
   },
-  manifest: absoluteUrl('/site.webmanifest'),
+  manifest: '/site.webmanifest',
   verification: {
     google: "GAMk4x7JhaNoGl7qzjirxFruCq8shbJgCSZdCdJTz8M",
   },
