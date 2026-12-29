@@ -12,7 +12,7 @@ import {
   type NavItem,
   type ShellAppItem,
 } from '@/core/config/navigation';
-import { contactMailto, siteConfig } from '@/core/config/site';
+import { siteConfig } from '@/core/config/site';
 import { cn } from '@/core/lib/utils';
 import AppIcon from '@/core/presentation/devices/AppIcon';
 import { MobileNavDrawer } from '@/core/presentation/layout/MobileNavDrawer';
@@ -329,7 +329,9 @@ export default function Navigation({ apps }: { apps: readonly ShellAppItem[] }) 
               </a>
             ) : (
               <a
-                href={contactMailto({ subject: 'Flutter project' })}
+                href={siteConfig.calendlyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex h-9 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] px-3.5 text-[0.8125rem] font-medium whitespace-nowrap text-[var(--on-accent)] no-underline transition-colors duration-150 hover:bg-[var(--accent-button-hover)] motion-reduce:transition-none sm:px-4 sm:text-[0.875rem]"
               >
                 Work with me

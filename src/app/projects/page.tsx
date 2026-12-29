@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 import Footer from '@/core/presentation/layout/Footer';
-import { contactMailto, siteConfig } from '@/core/config/site';
+import { siteConfig } from '@/core/config/site';
 import { getAllProjects } from '@/features/projects/data/projects';
 import ProjectShowcase from '@/features/projects/presentation/ProjectShowcase';
 
@@ -72,7 +72,9 @@ export default function Projects() {
           </h2>
           <div className="mt-[30px] flex flex-wrap items-center justify-center gap-[10px]">
             <a
-              href={contactMailto({ subject: 'Flutter role inquiry' })}
+              href={siteConfig.calendlyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex h-12 items-center justify-center rounded-full bg-[var(--accent)] px-6 text-[16px] font-medium whitespace-nowrap text-[var(--on-accent)] no-underline transition-colors duration-150 hover:bg-[var(--accent-button-hover)]"
             >
               Contact me

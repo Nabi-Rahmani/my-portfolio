@@ -9,10 +9,8 @@ import type { AboutContent } from '@/features/about/domain/about';
  */
 export function AboutHero({
   content,
-  mailHref,
 }: {
   content: AboutContent;
-  mailHref: string;
 }) {
   return (
     <section className="pt-16 md:pt-24">
@@ -40,7 +38,9 @@ export function AboutHero({
 
         <div className="mt-[30px] flex flex-wrap justify-center gap-[10px]">
           <a
-            href={mailHref}
+            href={siteConfig.calendlyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex h-12 items-center justify-center rounded-full bg-[var(--accent)] px-6 text-[16px] font-medium whitespace-nowrap text-[var(--on-accent)] no-underline transition-colors duration-150 hover:bg-[var(--accent-button-hover)]"
           >
             {content.primaryCta}

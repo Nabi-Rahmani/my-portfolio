@@ -31,7 +31,7 @@ export default function AboutPage({
   return (
     <div className="min-h-screen overflow-x-clip bg-[var(--page-bg)] pt-16 text-[var(--text-strong)]">
       <main>
-        <AboutHero content={content} mailHref={mailHref} />
+        <AboutHero content={content} />
         <AboutStoryCard content={content} />
         <AboutPrinciplesSection content={content.principles} />
         <AboutCapabilitiesSection content={content.capabilities} />

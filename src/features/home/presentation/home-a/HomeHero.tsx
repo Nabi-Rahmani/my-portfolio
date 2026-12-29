@@ -12,11 +12,9 @@ import { AppVisual } from '@/features/home/presentation/home-a/AppVisual';
 export function HomeHero({
   content,
   heroApp,
-  mailHref,
 }: {
   content: HomeContent;
   heroApp: HomeAppCardView;
-  mailHref: string;
 }) {
   return (
     <section className="pt-20 md:pt-[116px]">
@@ -46,7 +44,9 @@ export function HomeHero({
 
         <div className="mt-[30px] flex flex-wrap justify-center gap-[10px]">
           <a
-            href={mailHref}
+            href={siteConfig.calendlyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex h-12 items-center justify-center rounded-full bg-[var(--accent)] px-6 text-[16px] font-medium whitespace-nowrap text-[var(--on-accent)] no-underline transition-colors duration-150 hover:bg-[var(--accent-button-hover)]"
           >
             {content.secondary}

@@ -32,7 +32,7 @@ export default function HomeAPage({
   return (
     <div className="min-h-screen overflow-x-clip bg-[var(--page-bg)] pt-16 text-[var(--text-strong)]">
       <main>
-        <HomeHero content={content} heroApp={heroApp} mailHref={mailHref} />
+        <HomeHero content={content} heroApp={heroApp} />
         <HomeAppsSection content={content.apps} cards={appCards} />
         <HomeWritingSection content={content.writing} posts={writingCards} />
         <HomeClosingSection content={content.closing} mailHref={mailHref} />

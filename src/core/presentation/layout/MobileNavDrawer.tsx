@@ -11,7 +11,7 @@ import {
   type NavItem,
   type ShellAppItem,
 } from '@/core/config/navigation';
-import { contactMailto, siteConfig } from '@/core/config/site';
+import { siteConfig } from '@/core/config/site';
 import { revealEase, selectTransition } from '@/core/lib/animations';
 import AppIcon from '@/core/presentation/devices/AppIcon';
 import { IconClose } from '@/core/presentation/layout/NavIcons';
@@ -180,10 +180,13 @@ export function MobileNavDrawer({
             </a>
           ) : (
             <a
-              href={contactMailto({ subject: 'Flutter role inquiry' })}
+              href={siteConfig.calendlyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={onClose}
               className="flex h-11 w-full items-center justify-center rounded-full bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--on-accent)] no-underline transition-colors hover:bg-[var(--accent-button-hover)] motion-reduce:transition-none"
             >
-              Get in touch
+              Work with me
             </a>
           )}
           <ThemeToggle isDark={isDark} onToggle={onToggleTheme} variant="row" />

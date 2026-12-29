@@ -15,6 +15,7 @@ export const siteConfig = {
   timezone: 'GMT+3',
   availability: 'Available for remote Flutter roles',
   contactEmail: 'codewithnabi@gmail.com',
+  calendlyUrl: 'https://calendly.com/nabirahmani-007',
   portraitPath: '/assets/branding/nabi-night.jpg',
   /** Square face crop for the small round avatar in the home hero. */
   avatarPath: '/assets/branding/avatar-portrait.jpg',
