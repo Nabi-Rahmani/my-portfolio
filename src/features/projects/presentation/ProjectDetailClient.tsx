@@ -117,13 +117,13 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
       </main>
 
       <Footer
-        links={[
-          ...(project.links.privacy
-            ? [{ label: 'Privacy Policy', href: project.links.privacy }]
-            : []),
-          ...(project.links.terms ? [{ label: 'Terms of Use', href: project.links.terms }] : []),
-          { label: 'All Work', href: '/projects' },
-        ]}
+        appName={project.title}
+        legal={
+          project.links.privacy && project.links.terms
+            ? { privacy: project.links.privacy, terms: project.links.terms }
+            : null
+        }
+        excludeAppSlug={project.slug}
       />
 
       <ProjectLightbox

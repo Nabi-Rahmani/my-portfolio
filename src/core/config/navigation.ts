@@ -1,6 +1,11 @@
 import { siteConfig } from '@/core/config/site';
 
-export type NavId = 'projects' | 'articles' | 'learn' | 'about';
+/**
+ * CORE CONFIG — shared navigation links, shell app types, and compact
+ * client-safe footer app links.
+ */
+
+export type NavId = 'apps' | 'articles' | 'learn' | 'about';
 
 export interface NavItem {
   id: NavId;
@@ -10,8 +15,29 @@ export interface NavItem {
   external?: boolean;
 }
 
+export interface ShellAppAction {
+  kind: 'play-store' | 'windows-release' | 'email';
+  label: string;
+  shortLabel: string;
+  href: string;
+  external: boolean;
+}
+
+export interface ShellAppItem {
+  slug: string;
+  name: string;
+  icon: string;
+  action: ShellAppAction;
+}
+
+export interface FooterAppLink {
+  slug: string;
+  name: string;
+  href: string;
+}
+
 export const primaryNav: NavItem[] = [
-  { id: 'projects', label: 'Projects', href: '/projects' },
+  { id: 'apps', label: 'Apps', href: '/#apps' },
   { id: 'articles', label: 'Blog', href: '/blog' },
   ...(siteConfig.learningEnabled
     ? [{ id: 'learn' as const, label: 'Learn', href: '/courses' }]
@@ -19,13 +45,27 @@ export const primaryNav: NavItem[] = [
   { id: 'about', label: 'About', href: '/about' },
 ];
 
+export const appLandingNav: { label: string; href: string }[] = [
+  { label: 'Features', href: '#features' },
+  { label: 'Inside the app', href: '#tour' },
+];
+
 export const footerNav: { label: string; href: string }[] = [
-  { label: 'Projects', href: '/projects' },
   { label: 'Blog', href: '/blog' },
   { label: 'About', href: '/about' },
-  ...(siteConfig.learningEnabled ? [{ label: 'Courses', href: '/courses' }] : []),
   { label: 'Now', href: '/now' },
   { label: 'Uses', href: '/uses' },
+  ...(siteConfig.learningEnabled ? [{ label: 'Courses', href: '/courses' }] : []),
+  { label: 'Projects', href: '/projects' },
+];
+
+/** Client-safe compact app links for the footer "More by Nabi" column. */
+export const footerApps: FooterAppLink[] = [
+  { slug: 'mihrab-by-raha', name: 'Raha', href: '/projects/mihrab-by-raha' },
+  { slug: 'focus-flow', name: 'Focus Flow', href: '/projects/focus-flow' },
+  { slug: 'dev-discipline', name: 'Dev Discipline', href: '/projects/dev-discipline' },
+  { slug: 'label-station', name: 'Label Station', href: '/projects/label-station' },
+  { slug: 'cascade', name: 'Cascade', href: '/projects/cascade' },
 ];
 
 export const socialLinks: {

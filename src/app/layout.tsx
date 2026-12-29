@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
 import Navigation from "@/core/presentation/layout/Navigation";
 import StructuredData from "@/core/presentation/seo/StructuredData";
+import { getShellApps } from "@/core/config/shell-apps";
 import { absoluteUrl, siteConfig } from "@/core/config/site";
 import "./globals.css";
 
@@ -101,6 +102,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const shellApps = getShellApps();
+
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} ${newsreader.variable}`} suppressHydrationWarning>
       <head>
@@ -112,7 +115,7 @@ export default function RootLayout({
         <StructuredData />
       </head>
       <body className="min-h-screen overflow-x-hidden tracking-tight antialiased">
-        <Navigation />
+        <Navigation apps={shellApps} />
         {children}
       </body>
     </html>
