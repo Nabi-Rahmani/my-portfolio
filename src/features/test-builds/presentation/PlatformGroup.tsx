@@ -181,7 +181,7 @@ function InstallDisclosure({
     });
 
   return (
-    <details className="group mt-4 rounded-[var(--radius-tile)] border border-[var(--line-16)] bg-[var(--surface-bg)]">
+    <details className="group mt-4 rounded-[16px] border border-[var(--line-13)] bg-[var(--surface-bg)]">
       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold [&::-webkit-details-marker]:hidden">
         <span>How to install</span>
         <span aria-hidden className="font-mono text-xs text-[var(--text-muted)] group-open:hidden">
@@ -234,7 +234,7 @@ export function PlatformGroup({
   return (
     <div
       data-test-build-platform={platform}
-      className="relative rounded-[var(--radius-card)] border border-[var(--line-16)] bg-[var(--surface-bg)] p-5 pt-11 has-[[data-tb-badge]]:border-[var(--accent)] sm:p-6 sm:pt-11"
+      className="relative rounded-[20px] border border-[var(--line-13)] bg-[var(--raised-bg)] p-5 pt-11 has-[[data-tb-badge]]:border-[var(--accent)] sm:p-6 sm:pt-11"
     >
       <PlatformBadge platform={platform} />
       <h4 className="flex items-center gap-2 text-[0.92rem] font-semibold">

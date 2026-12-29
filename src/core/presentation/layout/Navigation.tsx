@@ -12,7 +12,7 @@ import {
   type NavItem,
   type ShellAppItem,
 } from '@/core/config/navigation';
-import { siteConfig } from '@/core/config/site';
+import { contactMailto, siteConfig } from '@/core/config/site';
 import { cn } from '@/core/lib/utils';
 import AppIcon from '@/core/presentation/devices/AppIcon';
 import { MobileNavDrawer } from '@/core/presentation/layout/MobileNavDrawer';
@@ -62,8 +62,16 @@ export default function Navigation({ apps }: { apps: readonly ShellAppItem[] }) 
   const inMemoryThemeChoice = useRef(false);
   const [isDark, setIsDark] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   const activeApp = matchAppLanding(pathname, apps);
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
@@ -204,10 +212,17 @@ export default function Navigation({ apps }: { apps: readonly ShellAppItem[] }) 
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 h-16 border-b border-[var(--line-13)] bg-[var(--header-bg)] backdrop-blur-md">
+      <header
+        className={cn(
+          'fixed inset-x-0 top-0 z-50 h-16 border-b backdrop-blur-md transition-colors duration-200',
+          isScrolled
+            ? 'border-[var(--line-13)] bg-[var(--header-bg)]'
+            : 'border-transparent bg-[var(--page-bg)]/85',
+        )}
+      >
         <nav
           aria-label="Primary"
-          className="mx-auto flex h-full w-full max-w-[1040px] items-center justify-between gap-3 px-4 sm:px-6"
+          className="relative mx-auto flex h-full w-full max-w-[1040px] items-center justify-between gap-3 px-4 sm:px-6"
         >
           {activeApp ? (
             <Link
@@ -216,7 +231,7 @@ export default function Navigation({ apps }: { apps: readonly ShellAppItem[] }) 
               aria-label={`${activeApp.name} top`}
               className="inline-flex min-w-0 items-center gap-2.5 rounded-full py-1 pr-1 no-underline transition-opacity hover:opacity-80"
             >
-              <AppIcon src={activeApp.icon} size={28} alt="" priority />
+              <AppIcon src={activeApp.icon} size={30} alt="" priority />
               <span className="truncate text-[0.9375rem] font-semibold tracking-[-0.02em] text-[var(--text-strong)]">
                 {activeApp.name}
               </span>
@@ -227,23 +242,20 @@ export default function Navigation({ apps }: { apps: readonly ShellAppItem[] }) 
               scroll
               onClick={handleHomeBrandClick}
               aria-label={`${siteConfig.name} home`}
-              className="inline-flex min-w-0 items-center gap-2.5 rounded-full py-1 pr-1 no-underline transition-opacity hover:opacity-80"
+              className="inline-flex shrink-0 items-center rounded-full p-0.5 no-underline transition-opacity hover:opacity-85"
             >
               <Image
                 src={siteConfig.avatarPath}
                 alt=""
-                width={28}
-                height={28}
+                width={32}
+                height={32}
                 priority
-                className="size-7 shrink-0 rounded-full object-cover object-top"
+                className="size-8 shrink-0 rounded-full object-cover object-top"
               />
-              <span className="truncate text-[0.9375rem] font-semibold tracking-[-0.02em] text-[var(--text-strong)]">
-                {siteConfig.shortName}
-              </span>
             </Link>
           )}
 
-          <div className="hidden items-center gap-1 md:flex">
+          <div className="hidden items-center gap-1 md:absolute md:left-1/2 md:flex md:-translate-x-1/2">
             {activeApp ? (
               <>
                 {appLandingNav.map((item) => (
@@ -252,7 +264,7 @@ export default function Navigation({ apps }: { apps: readonly ShellAppItem[] }) 
                   </a>
                 ))}
                 <Link href="/#apps" className={navLinkClass(false)}>
-                  All apps
+                  More apps
                 </Link>
               </>
             ) : (
@@ -269,7 +281,8 @@ export default function Navigation({ apps }: { apps: readonly ShellAppItem[] }) 
             )}
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+            <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
             {activeApp ? (
               <a
                 href={activeApp.action.href}
@@ -279,12 +292,18 @@ export default function Navigation({ apps }: { apps: readonly ShellAppItem[] }) 
                 {...(activeApp.action.kind === 'windows-release'
                   ? { download: '' }
                   : {})}
-                className="inline-flex h-9 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] px-3 text-[0.8125rem] font-semibold whitespace-nowrap text-[var(--on-accent)] no-underline transition-colors duration-150 hover:bg-[var(--accent-button-hover)] motion-reduce:transition-none sm:px-4 sm:text-[0.875rem]"
+                className="inline-flex h-9 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] px-3.5 text-[0.8125rem] font-medium whitespace-nowrap text-[var(--on-accent)] no-underline transition-colors duration-150 hover:bg-[var(--accent-button-hover)] motion-reduce:transition-none sm:px-4 sm:text-[0.875rem]"
               >
                 {activeApp.action.shortLabel}
               </a>
-            ) : null}
-            <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
+            ) : (
+              <a
+                href={contactMailto({ subject: 'Flutter project' })}
+                className="inline-flex h-9 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] px-3.5 text-[0.8125rem] font-medium whitespace-nowrap text-[var(--on-accent)] no-underline transition-colors duration-150 hover:bg-[var(--accent-button-hover)] motion-reduce:transition-none sm:px-4 sm:text-[0.875rem]"
+              >
+                Work with me
+              </a>
+            )}
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}

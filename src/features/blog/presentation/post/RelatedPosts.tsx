@@ -38,10 +38,10 @@ export function RelatedPosts({
       })}
       aria-label="Related articles"
     >
-      <h2 className="mb-2 font-[family-name:var(--font-serif)] text-[clamp(1.25rem,2.5vw,1.5rem)] tracking-tight text-[var(--ink)]">
-        Keep Reading
+      <h2 className="serif-h2 mb-2 text-[var(--text-strong)]">
+        Keep reading.
       </h2>
-      <p className="mb-8 text-[0.9375rem] text-[var(--muted)]">More articles you might enjoy</p>
+      <p className="mb-8 text-[16px] text-[var(--text-muted)]">More articles you might enjoy</p>
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {posts.map((post, i) => (
           <motion.div
@@ -59,30 +59,30 @@ export function RelatedPosts({
               href={`/blog/${post.slug}`}
               className={`group block h-full rounded-2xl no-underline ${focusRing}`}
             >
-              <article className="h-full overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--cream-2)] transition-all duration-300 hover:border-[var(--atelier-accent)]/40 hover:shadow-[var(--shadow-md)]">
-                <div className="relative h-[140px] overflow-hidden">
+              <article className="card-lift flex h-full flex-col overflow-hidden rounded-[22px] bg-[var(--surface-bg)]">
+                <div className="relative aspect-[16/10] overflow-hidden bg-[var(--raised-bg)]">
                   <Image
                     src={post.coverImage}
                     alt={post.title}
                     fill
-                    className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]"
+                    sizes="(max-width: 767px) 92vw, (max-width: 1023px) 45vw, 260px"
+                    className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
                   />
-                  <div className="absolute inset-0 bg-black/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                 </div>
-                <div className="p-5">
-                  <div className="mb-2.5 flex items-center gap-2">
-                    <span className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[0.6875rem] font-medium text-[var(--atelier-accent)]">
-                      {post.category}
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="mb-2.5 flex items-center justify-between gap-2">
+                    <span className="truncate text-[11.5px] font-medium tracking-[0.04em] text-[var(--text-muted)] uppercase">
+                      {post.topic ?? post.category}
                     </span>
-                    <span className="text-[0.6875rem] text-[var(--muted)]">
+                    <span className="shrink-0 text-[12px] text-[var(--text-faint)]">
                       {post.readingTime} min
                     </span>
                   </div>
-                  <h3 className="mb-2 line-clamp-2 font-[family-name:var(--font-serif)] text-[0.9375rem] font-semibold leading-snug text-[var(--ink)] transition-colors duration-200 group-hover:text-[var(--atelier-accent)]">
+                  <h3 className="mb-2 line-clamp-2 text-[16.5px] leading-snug font-medium tracking-[-0.01em] text-[var(--text-strong)]">
                     {post.title}
                   </h3>
-                  <p className="line-clamp-2 text-[0.8125rem] leading-relaxed text-[var(--muted)]">
-                    {post.excerpt}
+                  <p className="line-clamp-2 text-[13.5px] leading-relaxed text-[var(--text-muted)]">
+                    {post.shortLine ?? post.excerpt}
                   </p>
                 </div>
               </article>

@@ -19,7 +19,7 @@ export function HomeHero({
   mailHref: string;
 }) {
   return (
-    <section className="pt-16 md:pt-24">
+    <section className="pt-20 md:pt-[116px]">
       <div className="container-narrow text-center">
         <span className="mb-[22px] inline-flex max-w-full items-center gap-2 rounded-full border border-[var(--line-16)] bg-[var(--raised-bg)] py-1 pr-3 pl-1.5 text-[13px] font-medium text-[var(--text-strong)]">
           <Image
@@ -40,7 +40,7 @@ export function HomeHero({
           ))}
         </h1>
 
-        <p className="mx-auto mt-[18px] max-w-[34em] text-[18px] leading-[1.6] text-[var(--text-muted)] text-pretty">
+        <p className="mx-auto mt-[18px] max-w-[44em] text-[18px] leading-[1.6] text-[var(--text-muted)] text-pretty">
           {content.lead}
         </p>
 
@@ -73,7 +73,7 @@ export function HomeHero({
         </ul>
       </div>
 
-      <div className="container-wide mt-16">
+      <div className="container-wide mt-16 md:mt-[72px]">
         <AppVisual
           app={heroApp}
           aspectRatio="21/9"

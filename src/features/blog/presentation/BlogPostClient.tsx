@@ -51,17 +51,14 @@ export default function BlogPostClient({
     });
 
   return (
-    <div className="min-h-screen bg-[var(--cream)] text-[var(--ink)]">
+    <div className="min-h-screen overflow-x-clip bg-[var(--page-bg)] text-[var(--text-strong)]">
       <ReadingProgress reduceMotion={reduceMotion} />
 
-      <section className="border-b border-[var(--line)] bg-[var(--surface-bg)] pb-8 pt-[calc(72px+2.5rem)] md:pt-[calc(72px+3.5rem)]">
+      <section className="border-b border-[var(--line-13)] pt-[calc(64px+2.5rem)] pb-10 md:pt-[calc(64px+3.5rem)]">
         <div className="px-6 md:px-12">
           <div className="mx-auto max-w-[800px]">
-            <motion.nav
+            <nav
               className="mb-6"
-              initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={enter(0)}
               aria-label="Breadcrumb"
             >
               <ol className="flex items-center gap-2 text-[0.8125rem]">
@@ -89,14 +86,9 @@ export default function BlogPostClient({
                 </li>
                 <li className="max-w-[200px] truncate text-[var(--ink)]">{post.title}</li>
               </ol>
-            </motion.nav>
+            </nav>
 
-            <motion.div
-              className="mb-5 flex flex-wrap items-center gap-3"
-              initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={enter(0.08)}
-            >
+            <div className="mb-5 flex flex-wrap items-center gap-3">
               <span className="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-[0.75rem] font-medium text-[var(--atelier-accent)]">
                 {post.category}
               </span>
@@ -104,32 +96,17 @@ export default function BlogPostClient({
               <span className="text-[0.8125rem] text-[var(--muted)]">
                 {formatDate(post.publishedAt)}
               </span>
-            </motion.div>
+            </div>
 
-            <motion.h1
-              className="mb-5 font-[family-name:var(--font-serif)] text-[clamp(1.875rem,4.5vw,3rem)] leading-[1.12] tracking-[-0.03em] text-[var(--ink)]"
-              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={enter(0.14)}
-            >
+            <h1 className="mb-5 font-[family-name:var(--font-newsreader)] text-[clamp(2rem,4.6vw,3.15rem)] leading-[1.1] font-normal tracking-[-0.018em] text-[var(--text-strong)] text-balance">
               {post.title}
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              className="mb-8 max-w-[650px] text-[1.0625rem] leading-relaxed text-[var(--ink-soft)] md:text-[1.125rem]"
-              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={enter(0.2)}
-            >
+            <p className="mb-8 max-w-[650px] text-[1.0625rem] leading-relaxed text-[var(--ink-soft)] md:text-[1.125rem]">
               {post.excerpt}
-            </motion.p>
+            </p>
 
-            <motion.div
-              className="flex items-center justify-between border-b border-[var(--line)] pb-8"
-              initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={enter(0.26)}
-            >
+            <div className="flex items-center justify-between border-b border-[var(--line)] pb-8">
               <div className="flex items-center gap-3.5">
                 <Image
                   src={post.author.avatar}
@@ -153,14 +130,9 @@ export default function BlogPostClient({
               >
                 {copied ? 'Copied!' : 'Share'}
               </button>
-            </motion.div>
+            </div>
 
-            <motion.div
-              className="flex flex-wrap gap-2 pt-6"
-              initial={reduceMotion ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={enter(0.32)}
-            >
+            <div className="flex flex-wrap gap-2 pt-6">
               {post.tags.map((tag) => (
                 <Link
                   key={tag}
@@ -170,7 +142,7 @@ export default function BlogPostClient({
                   {tag}
                 </Link>
               ))}
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -178,13 +150,9 @@ export default function BlogPostClient({
       <div className="mx-auto max-w-6xl px-6 pb-16 pt-12 md:px-12">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_240px]">
           <article className="min-w-0">
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={enter(0.36)}
-            >
+            <div>
               <ArticleContent content={post.content} />
-            </motion.div>
+            </div>
 
             <motion.div
               className="mt-12"

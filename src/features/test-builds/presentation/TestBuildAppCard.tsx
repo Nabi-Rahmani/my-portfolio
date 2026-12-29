@@ -62,7 +62,7 @@ function EarlierBuilds({
 }) {
   if (earlier.length === 0) return null;
   return (
-    <details className="group mt-6 rounded-[var(--radius-card)] border border-[var(--line-16)] bg-[var(--surface-bg)]">
+    <details className="group mt-6 rounded-[20px] border border-[var(--line-13)] bg-[var(--raised-bg)]">
       <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 text-sm font-semibold [&::-webkit-details-marker]:hidden">
         <span>Earlier builds ({earlier.length})</span>
         <span aria-hidden className="font-mono text-xs text-[var(--text-muted)] group-open:hidden">
@@ -123,7 +123,7 @@ export function TestBuildAppCard({ app }: { app: TestBuildApp }) {
     <article
       id={`build-${app.slug}`}
       aria-labelledby={`build-${app.slug}-title`}
-      className="scroll-mt-24 rounded-[28px] border border-[var(--line-18)] bg-[var(--surface-bg)] p-6 sm:p-8"
+      className="scroll-mt-24 rounded-[28px] bg-[var(--surface-bg)] p-6 sm:p-8"
     >
       <div className="flex items-start gap-4">
         {app.icon ? (
@@ -184,7 +184,13 @@ export function TestBuildAppCard({ app }: { app: TestBuildApp }) {
         </div>
       ) : null}
 
-      <div className="mt-6 grid gap-4 md:grid-cols-2">
+      <div
+        className={
+          grouped.length > 1
+            ? 'mt-6 grid gap-4 md:grid-cols-2'
+            : 'mt-6 grid max-w-[520px] gap-4'
+        }
+      >
         {grouped.map((group) => (
           <PlatformGroup
             key={group.platform}
