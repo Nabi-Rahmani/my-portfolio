@@ -1,20 +1,18 @@
-import { getArticleCount } from '@/core/config/proof';
-import { getFeaturedPostSummaries } from '@/features/blog/data/blog';
-import HomePage from '@/features/home/presentation/editorial/HomePage';
-import { getFeaturedProjects } from '@/features/projects/data/projects';
+import { getHomeWritingPostSummaries } from '@/features/blog/data/blog';
+import { homeContent } from '@/features/home/data/home';
+import HomeAPage from '@/features/home/presentation/home-a/HomeAPage';
+import { getAllAppLandings } from '@/features/projects/data/landing';
 
 /**
  * ROUTE — home.
- * Job: pass catalogs into the editorial home page.
+ * Job: load app landings, home writing summaries, and copy via helpers and pass them to Home A.
  */
 export default function Home() {
   return (
-    <>
-      <HomePage
-        projects={getFeaturedProjects()}
-        notes={getFeaturedPostSummaries(6)}
-        articleCount={getArticleCount()}
-      />
-    </>
+    <HomeAPage
+      content={homeContent}
+      landings={getAllAppLandings()}
+      posts={getHomeWritingPostSummaries()}
+    />
   );
 }
