@@ -46,16 +46,16 @@ export function HomeHero({
 
         <div className="mt-[30px] flex flex-wrap justify-center gap-[10px]">
           <a
-            href="#apps"
+            href={mailHref}
             className="inline-flex h-12 items-center justify-center rounded-full bg-[var(--accent)] px-6 text-[16px] font-medium whitespace-nowrap text-[var(--on-accent)] no-underline transition-colors duration-150 hover:bg-[var(--accent-button-hover)]"
           >
-            {content.primary}
+            {content.secondary}
           </a>
           <a
-            href={mailHref}
+            href="#apps"
             className="inline-flex h-12 items-center justify-center rounded-full bg-[var(--surface-hover)] px-6 text-[16px] font-medium whitespace-nowrap text-[var(--text-strong)] no-underline transition-opacity duration-150 hover:opacity-90"
           >
-            {content.secondary}
+            {content.primary}
           </a>
         </div>
 
