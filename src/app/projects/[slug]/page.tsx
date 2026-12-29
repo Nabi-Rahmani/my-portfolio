@@ -1,59 +1,83 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { projects, getProjectBySlug } from '@/features/projects/data/projects';
-import ProjectDetailClient from '@/features/projects/presentation/ProjectDetailClient';
+
+import { absoluteUrl, siteConfig } from '@/core/config/site';
+import { getLandingCoverImage } from '@/features/projects/application/landing/landing-view';
+import {
+  getAllAppLandings,
+  getAppLandingBySlug,
+} from '@/features/projects/data/landing';
+import AppLandingPage from '@/features/projects/presentation/landing/AppLandingPage';
 import ProjectStructuredData from '@/features/projects/presentation/seo/ProjectStructuredData';
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-    const { slug } = await params;
-    const project = getProjectBySlug(slug);
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const app = getAppLandingBySlug(slug);
 
-    if (!project) {
-        return {
-            title: { absolute: 'Project not found | Muhammad Nabi Rahmani' },
-            description: 'The requested project could not be found.',
-        };
-    }
-
+  if (!app) {
     return {
-        // absolute: root title.template does not apply to generateMetadata on this route
-        title: { absolute: `${project.title} | Muhammad Nabi Rahmani` },
-        description: project.subtitle,
-        alternates: { canonical: `/projects/${project.slug}` },
-        keywords: [...project.techStack, ...project.features, 'Flutter', 'Mobile App'],
-        openGraph: {
-            title: project.title,
-            description: project.subtitle,
-            url: `https://codewithnabi.dev/projects/${project.slug}`,
-            type: 'website',
-            images: [{ url: project.coverImage, width: 1200, height: 630, alt: project.title }],
-        },
-        twitter: {
-            card: 'summary_large_image',
-            title: project.title,
-            description: project.subtitle,
-            images: [project.coverImage],
-        },
+      title: { absolute: `App not found | ${siteConfig.name}` },
+      description: 'The requested app could not be found.',
     };
+  }
+
+  const coverImage = getLandingCoverImage(app);
+  const canonicalPath = `/projects/${app.slug}`;
+
+  return {
+    // absolute: root title.template does not apply cleanly when overriding full title
+    title: { absolute: `${app.name} | ${siteConfig.name}` },
+    description: app.hero.lead,
+    alternates: { canonical: canonicalPath },
+    openGraph: {
+      title: `${app.name} — ${app.line}`,
+      description: app.hero.lead,
+      url: absoluteUrl(canonicalPath),
+      type: 'website',
+      images: [
+        {
+          url: coverImage,
+          width: 1200,
+          height: 630,
+          alt: app.name,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${app.name} — ${app.line}`,
+      description: app.hero.lead,
+      images: [coverImage],
+    },
+  };
 }
 
 export async function generateStaticParams() {
-    return projects.map((project) => ({
-        slug: project.slug,
-    }));
+  return getAllAppLandings().map((app) => ({
+    slug: app.slug,
+  }));
 }
 
-export default async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) {
-    const { slug } = await params;
-    const project = getProjectBySlug(slug);
+export default async function ProjectDetail({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const app = getAppLandingBySlug(slug);
 
-    if (!project) {
-        notFound();
-    }
+  if (!app) {
+    notFound();
+  }
 
-    return (
-        <>
-            <ProjectStructuredData project={project} />
-            <ProjectDetailClient project={project} />
-        </>
-    );
+  return (
+    <>
+      <ProjectStructuredData app={app} />
+      <AppLandingPage app={app} />
+    </>
+  );
 }

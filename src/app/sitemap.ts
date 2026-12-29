@@ -3,6 +3,7 @@ import type { MetadataRoute } from 'next';
 import { siteConfig } from '@/core/config/site';
 import { blogPosts } from '@/features/blog/data/blog';
 import { courses, getAllLessons } from '@/features/courses/data/courses';
+import { getAllAppLandings } from '@/features/projects/data/landing';
 import { projects } from '@/features/projects/data/projects';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -19,14 +20,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url('/now'), changeFrequency: 'monthly', priority: 0.5 },
   ];
 
-  const projectPages: MetadataRoute.Sitemap = projects.flatMap((project) => {
-    const pages: MetadataRoute.Sitemap = [
-      {
-        url: url(`/projects/${project.slug}`),
-        changeFrequency: 'monthly',
-        priority: 0.8,
-      },
-    ];
+  const appPages: MetadataRoute.Sitemap = getAllAppLandings().map((app) => ({
+    url: url(`/projects/${app.slug}`),
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }));
+
+  const legalPages: MetadataRoute.Sitemap = projects.flatMap((project) => {
+    const pages: MetadataRoute.Sitemap = [];
     if (project.links.privacy && project.privacyContent) {
       pages.push({
         url: url(project.links.privacy),
@@ -70,5 +71,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ])
     : [];
 
-  return [...basePages, ...projectPages, ...blogPages, ...coursePages];
+  return [...basePages, ...appPages, ...legalPages, ...blogPages, ...coursePages];
 }

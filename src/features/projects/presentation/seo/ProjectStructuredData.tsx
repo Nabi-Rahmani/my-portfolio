@@ -1,48 +1,59 @@
-import type { Project } from '@/features/projects/domain/project';
 import { absoluteUrl } from '@/core/config/site';
-import { getValidStoreUrl } from '@/features/projects/application/links';
+import {
+  getLandingCoverImage,
+  resolveLandingViewData,
+} from '@/features/projects/application/landing/landing-view';
+import type { AppLanding } from '@/features/projects/domain/landing';
 
-const platformToOS: Record<Project['platform'], string> = {
-    ios: 'iOS',
-    android: 'Android',
-    // iOS planned only — do not claim both stores in schema until App Store ships
-    both: 'Android',
+/**
+ * PRESENTATION (SEO) — Schema.org SoftwareApplication JSON-LD for app landings.
+ * Offers apply only to free Play Store apps; Cascade emits no downloadUrl.
+ */
+
+const platformToOS: Record<AppLanding['platform'], string> = {
+  android: 'Android',
+  windows: 'Windows',
+  desktop: 'macOS, Windows',
 };
 
-export default function ProjectStructuredData({ project }: { project: Project }) {
-    const playStore = getValidStoreUrl(project.links.playStore);
-    const appStore = getValidStoreUrl(project.links.appStore);
-    const downloadUrl = playStore ?? appStore;
-    const operatingSystem =
-        playStore && appStore
-            ? 'iOS, Android'
-            : playStore
-              ? 'Android'
-              : appStore
-                ? 'iOS'
-                : platformToOS[project.platform];
+export default function ProjectStructuredData({ app }: { app: AppLanding }) {
+  const { action, release } = resolveLandingViewData(app);
+  const coverImage = getLandingCoverImage(app);
 
-    const data = {
-        '@context': 'https://schema.org',
-        '@type': 'MobileApplication',
-        name: project.title,
-        description: project.subtitle,
-        operatingSystem,
-        applicationCategory: 'ProductivityApplication',
-        url: absoluteUrl(`/projects/${project.slug}`),
-        image: absoluteUrl(project.coverImage),
-        offers: {
+  const isPlayStore = app.action.kind === 'play-store';
+  const downloadUrl =
+    app.action.kind === 'play-store' && action
+      ? action.href
+      : app.action.kind === 'windows-release' && release && action
+        ? absoluteUrl(release.url)
+        : undefined;
+
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: app.name,
+    description: app.hero.lead,
+    operatingSystem: platformToOS[app.platform],
+    applicationCategory: 'ProductivityApplication',
+    url: absoluteUrl(`/projects/${app.slug}`),
+    image: absoluteUrl(coverImage),
+    ...(release ? { softwareVersion: release.version } : {}),
+    ...(isPlayStore
+      ? {
+          offers: {
             '@type': 'Offer',
             price: '0',
             priceCurrency: 'USD',
-        },
-        ...(downloadUrl ? { downloadUrl } : {}),
-    };
+          },
+        }
+      : {}),
+    ...(downloadUrl ? { downloadUrl } : {}),
+  };
 
-    return (
-        <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(data, null, 2) }}
-        />
-    );
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data, null, 2) }}
+    />
+  );
 }
