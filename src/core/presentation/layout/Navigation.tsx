@@ -22,6 +22,15 @@ function scrollDocumentTop(behavior: ScrollBehavior) {
   document.body.scrollTop = 0;
 }
 
+function getSavedTheme(): 'light' | 'dark' | null {
+  try {
+    const value = localStorage.getItem('theme');
+    return value === 'dark' || value === 'light' ? value : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * PRESENTATION CONTROLLER — site chrome.
  * Job: clean hero header that morphs into a floating pill nav on scroll,
@@ -34,6 +43,7 @@ export default function Navigation() {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const pendingHomeScroll = useRef(false);
+  const inMemoryThemeChoice = useRef(false);
   const [isDark, setIsDark] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -42,7 +52,25 @@ export default function Navigation() {
   const showPill = !isHome || scrolled;
 
   useEffect(() => {
-    setIsDark(document.documentElement.classList.contains('dark'));
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const syncWithSystemIfUnset = (matches: boolean) => {
+      if (inMemoryThemeChoice.current || getSavedTheme() !== null) return;
+      document.documentElement.classList.toggle('dark', matches);
+      setIsDark(matches);
+    };
+
+    if (!inMemoryThemeChoice.current && getSavedTheme() === null) {
+      syncWithSystemIfUnset(mediaQuery.matches);
+    } else {
+      setIsDark(document.documentElement.classList.contains('dark'));
+    }
+
+    const handleSystemThemeChange = (event: MediaQueryListEvent) => {
+      syncWithSystemIfUnset(event.matches);
+    };
+
+    mediaQuery.addEventListener('change', handleSystemThemeChange);
+    return () => mediaQuery.removeEventListener('change', handleSystemThemeChange);
   }, []);
 
   useEffect(() => {
@@ -113,8 +141,10 @@ export default function Navigation() {
 
     try {
       localStorage.setItem('theme', nextDark ? 'dark' : 'light');
+      inMemoryThemeChoice.current = false;
     } catch {
       // Theme persistence is optional in restricted browsing modes.
+      inMemoryThemeChoice.current = true;
     }
   }, []);
 

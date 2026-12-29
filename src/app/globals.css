@@ -27,28 +27,29 @@
 }
 
 :root {
-  --page-bg: #ffffff;
-  --surface-bg: #f7f7f7;
-  --surface-hover: #ececec;
-  --panel-bg: #f7f7f7;
-  --footer-bg: #ffffff;
-  --tile-bg: #f7f7f7;
+  --page-bg: #F7F7F7;
+  --raised-bg: #FFFFFF;
+  --surface-bg: #EEEEEE;
+  --surface-hover: #E7E7E7;
+  --panel-bg: #EEEEEE;
+  --footer-bg: #F7F7F7;
+  --tile-bg: #EEEEEE;
   --header-bg: rgba(255, 255, 255, 0.86);
 
-  --text-strong: #111111;
+  --text-strong: #171717;
   --text-body: #222222;
   --text-soft: #3a3a3a;
-  --text-muted: #6b6b6b;
+  --text-muted: #6B6B70;
   --text-faint: #7a7a7a;
 
   /* Crisp monochrome primary accent matching the minimal creator showcase aesthetic. */
-  --accent: #111111;
-  --accent-soft: #f2f2f2;
-  --on-accent: #ffffff;
+  --accent: #171717;
+  --accent-soft: #E7E7E7;
+  --on-accent: #FFFFFF;
   --status-ok: #16a34a;
 
   --line-13: rgba(17, 17, 17, 0.06);
-  --line-16: rgba(17, 17, 17, 0.09);
+  --line-16: rgba(0, 0, 0, 0.07);
   --line-18: rgba(17, 17, 17, 0.12);
   --line-24: rgba(17, 17, 17, 0.16);
   --line-30: rgba(17, 17, 17, 0.24);
@@ -98,27 +99,28 @@
 }
 
 .dark {
-  --page-bg: #0a0a0a;
-  --surface-bg: #161616;
-  --surface-hover: #1f1f1f;
-  --panel-bg: #161616;
-  --footer-bg: #0a0a0a;
-  --tile-bg: #161616;
+  --page-bg: #0E0E0F;
+  --raised-bg: #151517;
+  --surface-bg: #1A1A1C;
+  --surface-hover: #232326;
+  --panel-bg: #1A1A1C;
+  --footer-bg: #0E0E0F;
+  --tile-bg: #1A1A1C;
   --header-bg: rgba(20, 20, 20, 0.86);
 
-  --text-strong: #f5f5f5;
+  --text-strong: #F2F2F2;
   --text-body: #e5e5e5;
   --text-soft: #d4d4d4;
-  --text-muted: #9a9a9a;
+  --text-muted: #9C9CA2;
   --text-faint: #7f7f7f;
 
-  --accent: #f5f5f5;
-  --accent-soft: #222222;
+  --accent: #F2F2F2;
+  --accent-soft: #232326;
   --on-accent: #111111;
   --status-ok: #4ade80;
 
   --line-13: rgba(255, 255, 255, 0.06);
-  --line-16: rgba(255, 255, 255, 0.1);
+  --line-16: rgba(255, 255, 255, 0.08);
   --line-18: rgba(255, 255, 255, 0.13);
   --line-24: rgba(255, 255, 255, 0.18);
   --line-30: rgba(255, 255, 255, 0.26);
@@ -165,6 +167,10 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
+  .card-lift:hover {
+    transform: none;
+  }
 }
 
 h1,
@@ -177,10 +183,12 @@ a {
   font-synthesis: weight;
 }
 
-h1,
-h2,
-h3 {
-  font-weight: 700;
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+  }
 }
 
 ::selection {
@@ -199,6 +207,49 @@ h3 {
     max-width: 1024px;
     padding-inline: 1.25rem;
     width: 100%;
+  }
+
+  /* Layout containers for home and app landing pages. */
+  .container-wide {
+    margin-inline: auto;
+    max-width: 1040px;
+    padding-inline: 1.5rem;
+    width: 100%;
+  }
+
+  .container-narrow {
+    margin-inline: auto;
+    max-width: 880px;
+    padding-inline: 1.5rem;
+    width: 100%;
+  }
+
+  /* Newsreader serif headings for home and app landing pages. */
+  .serif-h1,
+  .serif-h2 {
+    font-family: var(--font-newsreader), Georgia, serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    letter-spacing: -0.018em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .serif-h1 {
+    font-size: clamp(38px, 5.2vw, 58px);
+  }
+
+  .serif-h2 {
+    font-size: clamp(32px, 4.2vw, 48px);
+  }
+
+  /* Subtle 3px lift on hover for redesign cards. */
+  .card-lift {
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .card-lift:hover {
+    transform: translateY(-3px);
   }
 
   /* Section label */
